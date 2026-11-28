@@ -12,7 +12,7 @@ export class GenerateClientError extends Schema.TaggedError<
   input: Schema.String,
   cause: Schema.Unknown,
 }) {
-  override get message(): string {
+  public override get message(): string {
     return `Could not generate the client from ${this.input}`;
   }
 }
