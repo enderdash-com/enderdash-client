@@ -6,6 +6,7 @@
   ],
   "plugins": ["typescript", "unicorn", "oxc", "import", "promise", "node", "effecttsgo"],
   "categories": {
+    "nursery": "error",
     "correctness": "error",
     "suspicious": "error",
     "perf": "error",
@@ -23,6 +24,12 @@
   },
   "ignorePatterns": ["dist/**", "src/generated/**"],
   "overrides": [
+    {
+      "files": ["**/*.{ts,tsx,mts,cts}"],
+      "rules": {
+        "eslint/no-undef": "off"
+      }
+    },
     {
       "files": ["scripts/**/*.ts"],
       "rules": {
