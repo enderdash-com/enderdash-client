@@ -42,7 +42,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
-    "check": "tsc --noEmit && bun run lint && bun run format:check",
+    "check": "tsrs --noEmit && bun run lint && bun run format:check",
     "lint": "oxlint",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
@@ -50,7 +50,7 @@
     "pack:check": "bun pm pack --dry-run",
     "prepack": "bun run build",
     "test": "bun test tests",
-    "prepare": "lefthook install && effect-tsgo patch --no-typescript --oxlint",
+    "prepare": "lefthook install && effect-tsgo patch --no-typescript --oxlint --tsrs",
     "pre-commit": "lefthook run pre-commit"
   },
   "dependencies": {
@@ -66,7 +66,7 @@
     "lefthook": "2.3.1",
     "oxfmt": "0.81.0",
     "oxlint": "1.96.0",
-    "oxlint-tsgolint": "7.0.2009",
+    "tsrs": "7.1.0-beta.tsrs9",
     "typescript": "^7.0.0"
   },
   "peerDependencies": {

@@ -37,7 +37,7 @@ function clientConfig(input: string): ClientConfig {
     plugins: [
       {
         name: "@hey-api/typescript",
-        "~resolvers": createTRPCHeyApiTypeResolvers(),
+        $resolvers: createTRPCHeyApiTypeResolvers(),
       },
       "@hey-api/client-fetch",
       {
