@@ -63,6 +63,16 @@
       "rules": {
         "eslint/no-console": "off"
       }
+    },
+    {
+      // Tests, scripts, and config files may decode fixtures and inputs synchronously.
+      "files": ["tests/**", "scripts/**", "*.config.{ts,mts,cts,js,mjs,cjs}"],
+      "rules": { "effecttsgo/schema-sync": "off" }
+    },
+    {
+      // Tests may build Promises directly to drive async fixtures.
+      "files": ["tests/**"],
+      "rules": { "effecttsgo/new-promise": "off" }
     }
   ],
   "rules": {
@@ -168,6 +178,11 @@
     "effecttsgo/strict-boolean-expressions": "error",
     "effecttsgo/type-union-to-schema-union": "error",
     "effecttsgo/unnecessary-arrow-block": "error",
+    "effecttsgo/instance-of-schema": "error",
+    "effecttsgo/new-promise": "error",
+    "effecttsgo/prefer-effect-number": "error",
+    "effecttsgo/prefer-effect-record": "error",
+    "effecttsgo/schema-sync": "error",
 
     "typescript/use-unknown-in-catch-callback-variable": "error",
     "typescript/no-invalid-void-type": "error",

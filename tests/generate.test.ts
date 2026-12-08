@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
 
-import { ConfigProvider, Effect, Result } from "effect";
+import { ConfigProvider, Effect, Result, Schema } from "effect";
 
 import {
   type ClientConfig,
@@ -52,6 +52,6 @@ test("generator failures surface as a typed error with the spec source", async (
   const { result } = await runGenerate({ ENDERDASH_OPENAPI_SPEC: "./missing.json" }, "boom");
 
   assert.ok(Result.isFailure(result));
-  assert.ok(result.failure instanceof GenerateClientError);
+  assert.ok(Schema.is(GenerateClientError)(result.failure));
   assert.equal(result.failure.message, "Could not generate the client from ./missing.json");
 });
