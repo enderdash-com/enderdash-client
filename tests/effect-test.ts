@@ -30,7 +30,7 @@ function toError(cause: Cause.Cause<unknown>) {
 }
 
 /** Runs an Effect test body in a scope. Bun's timeout or the test end interrupts it. */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Test bodies are not piped.
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Tests call runEffectTest directly with a body thunk; a data-last overload would never be used.
 export async function runEffectTest<A, E, ROut = never, LE = never, T extends boolean = false>(
   self: EffectTestBody<A, E, ROut, T>,
   options: EffectTestOptions<ROut, LE, T> = {},
@@ -39,7 +39,7 @@ export async function runEffectTest<A, E, ROut = never, LE = never, T extends bo
     options.layer ?? Layer.empty,
     options.testServices === true ? testServices : Layer.empty,
   );
-  // oxlint-disable-next-line effecttsgo/strict-effect-provide -- Each test is an entry point.
+  // oxlint-disable-next-line effecttsgo/strict-effect-provide -- runEffectTest is the entry point of each test and provides its per-test layer once.
   const program = Effect.suspend(self).pipe(Effect.scoped, Effect.provide(layer));
   const controller = new AbortController();
   const exit = Effect.runPromiseExit(
@@ -69,7 +69,7 @@ function register(base: typeof test) {
 }
 
 /** Registers a `bun:test` test whose body is an Effect. */
-// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Test registration is not piped.
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- effectTest registers a bun:test case by name; registration has no value to pipe.
 export const effectTest = Object.assign(register(test), {
   only: register(test.only),
   skip: register(test.skip),
