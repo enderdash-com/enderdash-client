@@ -11,4 +11,5 @@ const openApiGeneratorLayer = Layer.succeed(OpenApiGenerator, {
     }).pipe(Effect.asVoid),
 });
 
+// oxlint-disable-next-line eslint/no-restricted-properties -- `bun run generate` entry point; it runs the generation program once
 await Effect.runPromise(generateClient().pipe(Effect.provide(openApiGeneratorLayer)));
