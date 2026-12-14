@@ -6,7 +6,7 @@ import { GenerateClientError, OpenApiGenerator, generateClient } from "./generat
 const openApiGeneratorLayer = Layer.succeed(OpenApiGenerator, {
   generate: (config) =>
     Effect.tryPromise({
-      try: async () => createClient(config),
+      try: () => createClient(config),
       catch: (cause) => GenerateClientError.make({ input: config.input, cause }),
     }).pipe(Effect.asVoid),
 });

@@ -43,7 +43,8 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "check": "tsrs --noEmit && bun run lint && bun run format:check",
-    "lint": "oxlint",
+    "lint:effect": "bun check-effect.ts",
+    "lint": "oxlint && bun run lint:effect",
     "format": "oxfmt",
     "format:check": "oxfmt --check",
     "generate": "bun scripts/generate.ts",
