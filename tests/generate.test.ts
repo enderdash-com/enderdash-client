@@ -1,5 +1,4 @@
-import assert from "node:assert/strict";
-import { test } from "node:test";
+import { expect } from "bun:test";
 
 import { ConfigProvider, Effect, Result, Schema } from "effect";
 
@@ -11,47 +10,50 @@ import {
   OpenApiGenerator,
   generateClient,
 } from "../scripts/generate-client.js";
+import { effectTest } from "./effect-test.js";
 
-async function runGenerate(env: Record<string, string>, fail?: unknown) {
+const runGenerate = Effect.fnUntraced(function* (env: Record<string, string>, fail?: unknown) {
   const configs: ClientConfig[] = [];
-  const result = await Effect.runPromise(
-    generateClient().pipe(
-      Effect.provideService(OpenApiGenerator, {
-        generate: (config) => {
-          configs.push(config);
-          return fail === undefined
-            ? Effect.void
-            : Effect.fail(GenerateClientError.make({ input: config.input, cause: fail }));
-        },
-      }),
-      Effect.provideService(ConfigProvider.ConfigProvider, ConfigProvider.fromEnv({ env })),
-      Effect.result,
-    ),
+  const result = yield* generateClient().pipe(
+    Effect.provideService(OpenApiGenerator, {
+      generate: (config) => {
+        configs.push(config);
+        return fail === undefined
+          ? Effect.void
+          : Effect.fail(GenerateClientError.make({ input: config.input, cause: fail }));
+      },
+    }),
+    Effect.provideService(ConfigProvider.ConfigProvider, ConfigProvider.fromEnv({ env })),
+    Effect.result,
   );
   return { configs, result };
-}
-
-test("generation uses the production spec by default", async () => {
-  const { configs, result } = await runGenerate({});
-
-  assert.ok(Result.isSuccess(result));
-  assert.equal(configs.length, 1);
-  const [config] = configs;
-  assert.ok(config);
-  assert.equal(config.input, DEFAULT_OPENAPI_SPEC);
-  assert.equal(config.output, GENERATED_OUTPUT);
 });
 
-test("ENDERDASH_OPENAPI_SPEC overrides the spec source", async () => {
-  const { configs } = await runGenerate({ ENDERDASH_OPENAPI_SPEC: "./openapi.json" });
+effectTest("generation uses the production spec by default", () =>
+  Effect.gen(function* () {
+    const { configs, result } = yield* runGenerate({});
 
-  assert.equal(configs[0]?.input, "./openapi.json");
-});
+    expect(Result.isSuccess(result)).toBe(true);
+    expect(configs).toHaveLength(1);
+    expect(configs[0]?.input).toBe(DEFAULT_OPENAPI_SPEC);
+    expect(configs[0]?.output).toBe(GENERATED_OUTPUT);
+  }),
+);
 
-test("generator failures surface as a typed error with the spec source", async () => {
-  const { result } = await runGenerate({ ENDERDASH_OPENAPI_SPEC: "./missing.json" }, "boom");
+effectTest("ENDERDASH_OPENAPI_SPEC overrides the spec source", () =>
+  Effect.gen(function* () {
+    const { configs } = yield* runGenerate({ ENDERDASH_OPENAPI_SPEC: "./openapi.json" });
 
-  assert.ok(Result.isFailure(result));
-  assert.ok(Schema.is(GenerateClientError)(result.failure));
-  assert.equal(result.failure.message, "Could not generate the client from ./missing.json");
-});
+    expect(configs[0]?.input).toBe("./openapi.json");
+  }),
+);
+
+effectTest("generator failures surface as a typed error with the spec source", () =>
+  Effect.gen(function* () {
+    const { result } = yield* runGenerate({ ENDERDASH_OPENAPI_SPEC: "./missing.json" }, "boom");
+
+    if (Result.isSuccess(result)) throw new Error("generation should fail");
+    expect(Schema.is(GenerateClientError)(result.failure)).toBe(true);
+    expect(result.failure.message).toBe("Could not generate the client from ./missing.json");
+  }),
+);

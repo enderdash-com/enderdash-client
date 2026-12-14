@@ -13,10 +13,14 @@ for (const [name, createClient] of [
     const client = createClient({
       apiKey: "test-api-key",
       baseUrl: "https://example.com/api",
-      fetch: (input, init) => {
-        requests.push(new Request(input, init));
-        return Promise.resolve(Response.json({ ok: true }));
-      },
+      // Bun's fetch type also requires `preconnect`.
+      fetch: Object.assign(
+        (input: RequestInfo | URL, init?: RequestInit) => {
+          requests.push(new Request(input, init));
+          return Promise.resolve(Response.json({ ok: true }));
+        },
+        { preconnect: fetch.preconnect },
+      ),
     });
 
     await client.get({ url: "/health" });
