@@ -69,20 +69,10 @@
       }
     },
     {
-      // Tests, scripts, and config files may decode fixtures and inputs synchronously.
-      "files": ["tests/**", "scripts/**", "*.config.{ts,mts,cts,js,mjs,cjs}"],
-      "rules": { "effecttsgo/schema-sync": "off" }
-    },
-    {
       // .oxlint-effect.json leaves tests out of the Effect migration, and each test runs its own
       // program.
       "files": ["tests/**"],
       "rules": { "eslint/no-restricted-properties": "off" }
-    },
-    {
-      // Tests may build Promises directly to drive async fixtures.
-      "files": ["tests/**"],
-      "rules": { "effecttsgo/new-promise": "off" }
     }
   ],
   "rules": {
