@@ -25,6 +25,7 @@ export interface EnderdashClientOptions {
   headers?: HeadersInit;
 }
 
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Published non-Effect API: it configures a hey-api Client in place, and callers never pipe it.
 export function configureEnderdashClient(
   targetClient: Client,
   options: EnderdashClientOptions = {},
@@ -62,6 +63,7 @@ export function createEnderdashClient(options: EnderdashClientOptions = {}): Sdk
 export type EnderDashClientOptions = EnderdashClientOptions;
 
 /** @deprecated Use configureEnderdashClient. */
+// oxlint-disable-next-line effecttsgo/missing-pipeable-signature -- Published non-Effect API: it configures a hey-api Client in place, and callers never pipe it.
 export const configureEnderDashClient = configureEnderdashClient;
 
 /** @deprecated Use createEnderdashHeyApiClient. */
