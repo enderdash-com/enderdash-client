@@ -125,6 +125,13 @@
       "rules": {
         "effecttsgo/node-builtin-import": "off"
       }
+    },
+    {
+      "files": ["scripts/generate.ts"],
+      // AGENTS.md defines this file as the runtime entry point that runs the generation program once.
+      "rules": {
+        "eslint/no-restricted-properties": "off"
+      }
     }
   ]
 }
