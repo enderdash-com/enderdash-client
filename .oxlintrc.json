@@ -25,6 +25,12 @@
   "ignorePatterns": ["dist/**", "src/generated/**"],
   "overrides": [
     {
+      // The effect-test.ts exports register or run Bun tests and end every call chain,
+      // so a data-last overload would have no caller.
+      "files": ["tests/effect-test.ts"],
+      "rules": { "effecttsgo/missing-pipeable-signature": "off" }
+    },
+    {
       "files": ["**/*.{ts,tsx,mts,cts}"],
       "rules": {
         "eslint/no-undef": "off"
