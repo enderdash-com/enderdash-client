@@ -1,6 +1,6 @@
 import { expect } from "bun:test";
 
-import { ConfigProvider, Effect, Result, Schema } from "effect";
+import { ConfigProvider, Effect, Option, Result, Schema } from "effect";
 
 import {
   type ClientConfig,
@@ -52,8 +52,11 @@ effectTest("generator failures surface as a typed error with the spec source", (
   Effect.gen(function* () {
     const { result } = yield* runGenerate({ ENDERDASH_OPENAPI_SPEC: "./missing.json" }, "boom");
 
-    if (Result.isSuccess(result)) throw new Error("generation should fail");
-    expect(Schema.is(GenerateClientError)(result.failure)).toBe(true);
-    expect(result.failure.message).toBe("Could not generate the client from ./missing.json");
+    const failure = Result.getFailure(result);
+    expect(Option.isSome(failure)).toBe(true);
+    expect(Option.exists(failure, Schema.is(GenerateClientError))).toBe(true);
+    expect(Option.map(failure, (error) => error.message)).toStrictEqual(
+      Option.some("Could not generate the client from ./missing.json"),
+    );
   }),
 );
