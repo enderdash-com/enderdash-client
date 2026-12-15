@@ -19,3 +19,4 @@
 - `scripts/generate.ts` is the runtime entry point. It provides the live `OpenApiGenerator` layer, which calls `@hey-api/openapi-ts`, and runs the program once with `Effect.runPromise`.
 - Tests provide a fake `OpenApiGenerator` and a `ConfigProvider` with `Effect.provideService`.
 - Oxlint runs the `effecttsgo` rules from the `@effect/tsgo` strict preset, so every finding is an error. `bun install` patches tsgolint through the `prepare` script.
+- `bun run lint:effect` runs the type-aware Effect pass from `.oxlint-effect.json`. It must report zero findings, including warnings. `bun run lint` includes it.
