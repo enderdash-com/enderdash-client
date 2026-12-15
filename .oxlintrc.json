@@ -22,7 +22,9 @@
     "builtin": true,
     "node": true
   },
-  "ignorePatterns": ["dist/**", "src/generated/**"],
+  // lint/effect-native.mjs is the shared effect-native Oxlint plugin. Oxlint loads it as plain
+  // JavaScript with an untyped plugin API, so the type-aware rules here cannot check it.
+  "ignorePatterns": ["dist/**", "lint/effect-native.mjs", "src/generated/**"],
   "overrides": [
     {
       // This config turns on the missing-pipeable-signature style rule for every file. The
