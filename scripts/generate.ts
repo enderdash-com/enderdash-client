@@ -1,3 +1,4 @@
+import { BunRuntime } from "@effect/platform-bun";
 import { createClient } from "@hey-api/openapi-ts";
 import { Effect, Layer } from "effect";
 
@@ -11,5 +12,4 @@ const openApiGeneratorLayer = Layer.succeed(OpenApiGenerator, {
     }).pipe(Effect.asVoid),
 });
 
-// oxlint-disable-next-line eslint/no-restricted-properties -- `bun run generate` entry point: it runs the program once, and the package has no platform runtime that provides runMain.
-await Effect.runPromise(generateClient().pipe(Effect.provide(openApiGeneratorLayer)));
+BunRuntime.runMain(generateClient().pipe(Effect.provide(openApiGeneratorLayer)));
