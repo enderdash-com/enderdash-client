@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.2.1
+
+All 140 API methods now return typed success data. For example, TypeScript knows that each server in `result.data` from `servers.listServers()` has a `name` and an `id`. Dates remain strings in HTTP responses. The client does not validate responses at runtime.
+
 ## 0.2.0
 
 Enderdash replaced its tRPC API with oRPC. The `/api/trpc` endpoint no longer exists, so every request from 0.1.x fails. This release calls the OpenAPI-compatible endpoint `/api/http` instead.

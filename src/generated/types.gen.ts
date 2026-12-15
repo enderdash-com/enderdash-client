@@ -106,6 +106,7080 @@ export type GatewayTimeout = {
     data?: unknown;
 };
 
+export type PwaStateResult = {
+    userId: string;
+    subscriptions: Array<{
+        endpointHash: string;
+    }>;
+    badgeCount: number;
+    vapidPublicKey: null | string;
+};
+
+export type PwaSyncPushResult = {
+    linked: boolean;
+    changed: boolean;
+    userId: string;
+};
+
+export type PwaSubscribePushResult = {
+    id: string;
+};
+
+export type AdminCreateOAuthProviderClientResult = {
+    clientId: string;
+    clientSecret: string;
+};
+
+export type AdminDeleteOAuthProviderClientResult = {
+    clientId: string;
+};
+
+export type AdminListOAuthProviderClientsResult = {
+    clients: Array<{
+        clientId: string;
+        disabled: boolean;
+        enableEndSession: boolean;
+        grantTypes: Array<string>;
+        name: string;
+        ownerEmail: null | string;
+        public: boolean;
+        redirectUris: Array<string>;
+        requirePKCE: boolean;
+        responseTypes: Array<string>;
+        scopes: Array<string>;
+        skipConsent: boolean;
+        tokenEndpointAuthMethod: string;
+        trusted: boolean;
+        type: string;
+        updatedAt: null | string;
+        uri: null | string;
+    }>;
+    trustedClientIds: Array<'enderdash-feedback'>;
+};
+
+export type AdminRotateOAuthProviderClientSecretResult = {
+    clientId: string;
+    clientSecret: string;
+};
+
+export type AdminUpdateOAuthProviderClientResult = {
+    clientId: string;
+};
+
+export type AlertsCountActiveInstancesResult = {
+    count: number;
+    organizationId: string;
+};
+
+export type AlertsCreateContactPointResult = {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    enabled: boolean;
+    organizationId: string;
+    createdByMemberId: null | string;
+    type: string;
+    target: string;
+};
+
+export type AlertsCreateRoutingPolicyResult = {
+    contactPointIds: Array<string>;
+    createdAt: string;
+    enabled: boolean;
+    eventKinds: null | Array<string>;
+    id: string;
+    name: string;
+    quietHoursEnd: null | string;
+    quietHoursStart: null | string;
+    quietHoursTimezone: null | string;
+    serverId: null | string;
+    severities: null | Array<string>;
+    updatedAt: string;
+};
+
+export type AlertsDeleteContactPointResult = {
+    success: boolean;
+};
+
+export type AlertsDeleteRoutingPolicyResult = {
+    success: boolean;
+};
+
+export type AlertsGetBuiltInRulesResult = {
+    canManage: boolean;
+    rules: {
+        flappingThreshold: number;
+        flappingWindowSeconds: number;
+        offlineGraceSeconds: number;
+        recoveryNotificationsEnabled: boolean;
+    };
+    organizationId: string;
+};
+
+export type AlertsListContactPointsResult = Array<{
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    enabled: boolean;
+    organizationId: string;
+    createdByMemberId: null | string;
+    type: string;
+    target: string;
+}>;
+
+export type AlertsListDeliveriesResult = Array<{
+    contactPointId: null | string;
+    contactPointName: null | string;
+    createdAt: string;
+    deliveredAt: null | string;
+    error: null | string;
+    eventId: string;
+    eventKind: string;
+    eventSeverity: string;
+    eventTitle: string;
+    id: string;
+    responseStatus: null | number;
+    routingPolicyId: null | string;
+    routingPolicyName: null | string;
+    status: string;
+    organizationId?: string;
+}>;
+
+export type AlertsListInstancesResult = Array<{
+    id: string;
+    notifiedAt: null | string;
+    notifyAfter: string;
+    resolvedAt: null | string;
+    serverId: string;
+    serverName: string;
+    source: string;
+    startedAt: string;
+    status: string;
+    organizationId?: string;
+}>;
+
+export type AlertsListRoutingPoliciesResult = Array<{
+    contactPointIds: Array<string>;
+    createdAt: string;
+    enabled: boolean;
+    eventKinds: null | Array<string>;
+    id: string;
+    name: string;
+    quietHoursEnd: null | string;
+    quietHoursStart: null | string;
+    quietHoursTimezone: null | string;
+    serverId: null | string;
+    severities: null | Array<string>;
+    updatedAt: string;
+    organizationId?: string;
+}>;
+
+export type AlertsUpdateBuiltInRulesResult = null | {
+    flappingThreshold: number;
+    flappingWindowSeconds: number;
+    offlineGraceSeconds: number;
+    recoveryNotificationsEnabled: boolean;
+};
+
+export type AlertsUpdateContactPointResult = {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    enabled: boolean;
+    organizationId: string;
+    createdByMemberId: null | string;
+    type: string;
+    target: string;
+};
+
+export type AlertsUpdateRoutingPolicyResult = {
+    contactPointIds: Array<string>;
+    createdAt: string;
+    enabled: boolean;
+    eventKinds: null | Array<string>;
+    id: string;
+    name: string;
+    quietHoursEnd: null | string;
+    quietHoursStart: null | string;
+    quietHoursTimezone: null | string;
+    serverId: null | string;
+    severities: null | Array<string>;
+    updatedAt: string;
+};
+
+export type ActivityAcknowledgeOrganizationActivityEventResult = {
+    acknowledgedAt: null | string;
+    id: string;
+};
+
+export type ActivityGetOrganizationActivityOverviewResult = {
+    activeServers: Array<{
+        count: number;
+        id: string;
+        name: string;
+    }>;
+    days: Array<{
+        count: number;
+        date: string;
+    }>;
+    rangeEnd: string;
+    rangeStart: string;
+    totalCount: number;
+    organizationId: string;
+};
+
+export type ActivityListOrganizationActivityResultItemsItemMetadata1Value = null | string | number | false | true | Array<ActivityListOrganizationActivityResultItemsItemMetadata1Value> | {
+    [key: string]: ActivityListOrganizationActivityResultItemsItemMetadata1Value;
+};
+
+export type ActivityListOrganizationActivityResult = {
+    nextCursor: null | {
+        occurredAt: number;
+        kind: 'status' | 'database' | 'access' | 'player-admin';
+        id: string;
+    };
+    items: Array<{
+        id: string;
+        actorLabel: string;
+        actorType: 'member' | 'system';
+        description: string;
+        kind: 'status' | 'database' | 'access' | 'player-admin';
+        metadata: null | {
+            [key: string]: null | string | number | false | true | Array<ActivityListOrganizationActivityResultItemsItemMetadata1Value> | {
+                [key: string]: ActivityListOrganizationActivityResultItemsItemMetadata1Value;
+            };
+        };
+        occurredAt: string;
+        serverId: null | string;
+        serverName: null | string;
+        title: string;
+    }>;
+    serverOptions: Array<{
+        id: string;
+        name: string;
+        serverType: null | string;
+        connectionMetadata: null | {
+            capabilities: Array<number>;
+            role: null | number;
+            gameId?: null | string;
+            integrationId: null | string;
+            osName?: null | string;
+        };
+    }>;
+    organizationId: string;
+};
+
+export type ActivityRecordDatabaseAuditResult = {
+    success: boolean;
+};
+
+export type ActivityRecordPlayerAdminAuditResult = {
+    success: boolean;
+};
+
+export type ActivityRecordServerRpcActivityResult = {
+    recorded: boolean;
+    reason?: null;
+} | {
+    recorded: boolean;
+    reason: string;
+};
+
+export type AuthCreateOrganizationLogoUploadUrlResult = {
+    key: string;
+    publicUrl: string;
+    uploadHeaders: {
+        [key: string]: unknown;
+    };
+    uploadUrl: string;
+};
+
+export type AuthCreateUserAvatarUploadUrlResult = {
+    key: string;
+    publicUrl: string;
+    uploadHeaders: {
+        [key: string]: unknown;
+    };
+    uploadUrl: string;
+};
+
+export type AuthDeleteUserAvatarResult = {
+    deleted: boolean;
+};
+
+export type ChatArchiveChannelResult = null | {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    slug: string;
+    organizationId: string;
+    description: null | string;
+    serverId: null | string;
+    createdByMemberId: null | string;
+    archivedAt: null | string;
+    kind: string;
+} | {
+    archivedAt: null | string;
+    canManage: boolean;
+    createdAt: string;
+    description: null | string;
+    id: string;
+    kind: string;
+    lastReadAt: null | string;
+    latestMessageAt: null | string;
+    mentionCount: number;
+    name: string;
+    notificationLevel: string;
+    serverId: null | string;
+    serverName: null | string;
+    slug: string;
+    unreadCount: number;
+    updatedAt: string;
+};
+
+export type ChatCreateChannelResult = {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    slug: string;
+    organizationId: string;
+    description: null | string;
+    serverId: null | string;
+    createdByMemberId: null | string;
+    archivedAt: null | string;
+    kind: string;
+} | {
+    archivedAt: null | string;
+    canManage: boolean;
+    createdAt: string;
+    description: null | string;
+    id: string;
+    kind: string;
+    lastReadAt: null | string;
+    latestMessageAt: null | string;
+    mentionCount: number;
+    name: string;
+    notificationLevel: string;
+    serverId: null | string;
+    serverName: null | string;
+    slug: string;
+    unreadCount: number;
+    updatedAt: string;
+};
+
+export type ChatDeleteMessageResult = null | {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    kind: string;
+    channelId: string;
+    authorMemberId: null | string;
+    threadRootId: null | string;
+    body: string;
+    clientMutationId: null | string;
+    sourceEventId: null | string;
+    editedAt: null | string;
+    deletedAt: null | string;
+} | {
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+};
+
+export type ChatEditMessageResult = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    kind: string;
+    channelId: string;
+    authorMemberId: null | string;
+    threadRootId: null | string;
+    body: string;
+    clientMutationId: null | string;
+    sourceEventId: null | string;
+    editedAt: null | string;
+    deletedAt: null | string;
+} | {
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+};
+
+export type ChatGetComposerOptionsResult = {
+    activities: Array<{
+        createdAt: string;
+        id: string;
+        serverId: string;
+        severity: string;
+        title: string;
+    }>;
+    incidents: Array<{
+        id: string;
+        serverId: string;
+        serverName: null | string;
+        startedAt: string;
+        status: string;
+    }>;
+    members: Array<{
+        email: string;
+        image: null | string;
+        memberId: string;
+        name: string;
+    }>;
+    servers: Array<{
+        id: string;
+        name: string;
+    }>;
+    organizationId: string;
+} | {
+    activities: Array<{
+        createdAt: string;
+        id: string;
+        serverId: null | string;
+        severity: string;
+        title: string;
+    }>;
+    incidents: Array<unknown> | Array<{
+        id: string;
+        serverId: string;
+        serverName: string;
+        startedAt: string;
+        status: string;
+    }>;
+    members: Array<{
+        email: string;
+        image: null | string;
+        memberId: string;
+        name: string;
+    }>;
+    servers: Array<{
+        id: string;
+        name: string;
+        createdAt: string;
+        updatedAt: string;
+        organizationId: string;
+        agentKeyHash: string;
+        agentKeyPrefix: string;
+        serverType: null | string;
+        gameVersion: null | string;
+        connectionMetadata: null | {
+            capabilities: Array<number>;
+            role: null | number;
+            gameId?: null | string;
+            integrationId: null | string;
+            osName?: null | string;
+        };
+        lastSeenAt: null | string;
+        isOnline: boolean;
+    }>;
+    organizationId: string;
+};
+
+export type ChatGetThreadResult = Array<{
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+    organizationId?: string;
+}>;
+
+export type ChatListChannelsResult = Array<{
+    serverName: null | string;
+    archivedAt: null | string;
+    canManage: boolean;
+    createdAt: string;
+    description: null | string;
+    id: string;
+    kind: string;
+    lastReadAt: null | string;
+    latestMessageAt: null | string;
+    mentionCount: number;
+    name: string;
+    notificationLevel: string;
+    serverId: null | string;
+    slug: string;
+    unreadCount: number;
+    updatedAt: string;
+    organizationId?: string;
+}>;
+
+export type ChatListMentionsResult = Array<{
+    channelName: string;
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+    organizationId?: string;
+}>;
+
+export type ChatListMessagesResult = Array<{
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+    organizationId?: string;
+}>;
+
+export type ChatMarkChannelReadResult = null | {
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    memberId: string;
+    channelId: string;
+    notificationLevel: string;
+    lastReadAt: null | string;
+};
+
+export type ChatSendMessageResult = {
+    authorImage: null | string;
+    authorMemberId: null | string;
+    authorName: null | string;
+    body: string;
+    channelId: string;
+    clientMutationId: null | string;
+    createdAt: string;
+    deletedAt: null | string;
+    editedAt: null | string;
+    id: string;
+    kind: string;
+    latestReplyAt: null | string;
+    linkPreviews: Array<{
+        authorName: null | string;
+        description: null | string;
+        id: string;
+        imageUrl: null | string;
+        messageId: string;
+        resolvedUrl: string;
+        siteName: null | string;
+        title: string;
+        type: string;
+        url: string;
+    }>;
+    mentions: Array<{
+        image: null | string;
+        memberId: string;
+        messageId: string;
+        name: string;
+    }>;
+    references: Array<{
+        id: string;
+        kind: string;
+        label: string;
+        messageId: string;
+        metadata: null | {
+            [key: string]: unknown;
+        };
+        referenceId: string;
+    }>;
+    replyCount: number;
+    threadRootId: null | string;
+};
+
+export type ChatUpdateChannelPreferenceResult = null | {
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    memberId: string;
+    channelId: string;
+    notificationLevel: string;
+    lastReadAt: null | string;
+};
+
+export type KnowledgeGetSettingsResult = {
+    theme?: {
+        accent: string;
+        font: 'sans' | 'serif' | 'mono';
+        layout: 'docs' | 'help-center';
+        welcome: string;
+        defaultLocale: string;
+        defaultSeason: string;
+        discordUrl: string;
+    };
+    description: null | string;
+    enabled: boolean;
+    title: null | string;
+};
+
+export type KnowledgeExportPagesResult = {
+    pages: Array<{
+        markdown: string;
+        path: string;
+        parentPath: null | string;
+        title: string;
+        slug: string;
+        position: number;
+        audience: 'public' | 'staff';
+        metadata: {
+            aliases: Array<string>;
+            gameMode: string;
+            servers: Array<string>;
+            season: string;
+            locale: string;
+            variantGroup: string;
+            owner: string;
+            verifiedOn: string;
+            reviewDueOn: string;
+        };
+    }>;
+    images: Array<{
+        path: string;
+        base64: string;
+    }>;
+    warnings: Array<string>;
+};
+
+export type KnowledgeImportPagesResult = {
+    imported: number;
+};
+
+export type KnowledgeListFeedbackResult = Array<{
+    id: string;
+    organizationId: string;
+    pageId: null | string;
+    kind: 'helpful' | 'unhelpful' | 'outdated' | 'suggestion' | 'no-results';
+    message: string;
+    resolvedAt: null | string;
+    resolvedByMemberId: null | string;
+    createdAt: string;
+}>;
+
+export type KnowledgeResolveFeedbackResult = {
+    resolved: boolean;
+};
+
+export type KnowledgeCheckLinksResult = {
+    broken: Array<{
+        url: string;
+        reason: string;
+    }>;
+    scope: string;
+};
+
+export type KnowledgeUpdateMetadataResult = {
+    id: string;
+};
+
+export type KnowledgeArchiveWidgetResult = {
+    archived: boolean;
+};
+
+export type KnowledgeGetWidgetResult = {
+    widget: {
+        id: string;
+        name: string;
+        latestRevision: number;
+        updatedAt: string;
+    };
+    asset: {
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+        publishedAt: null | string;
+        createdAt: string;
+    };
+    revisions: Array<{
+        revision: number;
+        title: string;
+        createdAt: string;
+        publishedAt: null | string;
+    }>;
+} | {
+    widget: {
+        id: string;
+        name: string;
+        latestRevision: number;
+        updatedAt: string;
+    };
+    asset: {
+        publishedAt: null | string;
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    };
+    revisions: Array<{
+        revision: number;
+        title: string;
+        createdAt: string;
+        publishedAt: null | string;
+    }>;
+};
+
+export type KnowledgeListWidgetsResult = Array<{
+    id: string;
+    name: string;
+    revision: number;
+    updatedAt: string;
+    description: string;
+    publishedAt: null | string;
+}>;
+
+export type KnowledgePublishWidgetResult = {
+    published: boolean;
+};
+
+export type KnowledgeSaveWidgetResult = {
+    id: string;
+    revision: number;
+};
+
+export type KnowledgeArchivePageResult = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    metadata: string;
+    slug: string;
+    organizationId: string;
+    createdByMemberId: null | string;
+    title: string;
+    position: number;
+    updatedByMemberId: null | string;
+    parentId: null | string;
+    plainText: string;
+    archivedAt: null | string;
+    publishedAt: null | string;
+    publishedContentOid: null | string;
+    publishedTitle: null | string;
+    publishedPlainText: null | string;
+    publishedUpdatedAt: null | string;
+    audience: 'public' | 'staff';
+    publishedMetadata: null | string;
+    markdown: string;
+    publishedMarkdown: null | string;
+    renderedMarkdown: string;
+    publicPreviewMarkdown: string;
+    widgets: Array<{
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    }>;
+};
+
+export type KnowledgeCreateImageUploadUrlResult = {
+    key: string;
+    publicUrl: string;
+    uploadHeaders: {
+        [key: string]: unknown;
+    };
+    uploadUrl: string;
+};
+
+export type KnowledgeCreatePageResult = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    metadata: string;
+    slug: string;
+    organizationId: string;
+    createdByMemberId: null | string;
+    title: string;
+    position: number;
+    updatedByMemberId: null | string;
+    parentId: null | string;
+    plainText: string;
+    archivedAt: null | string;
+    publishedAt: null | string;
+    publishedContentOid: null | string;
+    publishedTitle: null | string;
+    publishedPlainText: null | string;
+    publishedUpdatedAt: null | string;
+    audience: 'public' | 'staff';
+    publishedMetadata: null | string;
+    markdown: string;
+    publishedMarkdown: null | string;
+    renderedMarkdown: string;
+    publicPreviewMarkdown: string;
+    widgets: Array<{
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    }>;
+};
+
+export type KnowledgeGetPageResult = {
+    draft: null | {
+        createdAt: string;
+        updatedAt: string;
+        organizationId: string;
+        title: string;
+        updatedByMemberId: null | string;
+        plainText: string;
+        pageId: string;
+        markdown: string;
+    };
+    page: {
+        id: string;
+        createdAt: string;
+        updatedAt: string;
+        metadata: string;
+        slug: string;
+        organizationId: string;
+        createdByMemberId: null | string;
+        title: string;
+        position: number;
+        updatedByMemberId: null | string;
+        parentId: null | string;
+        plainText: string;
+        archivedAt: null | string;
+        publishedAt: null | string;
+        publishedContentOid: null | string;
+        publishedTitle: null | string;
+        publishedPlainText: null | string;
+        publishedUpdatedAt: null | string;
+        audience: 'public' | 'staff';
+        publishedMetadata: null | string;
+        markdown: string;
+        publishedMarkdown: null | string;
+        renderedMarkdown: string;
+        publicPreviewMarkdown: string;
+        widgets: Array<{
+            id: string;
+            revision: number;
+            title: string;
+            description: string;
+            html: string;
+            defaultProps: string;
+        }>;
+    };
+    organizationId: string;
+};
+
+export type KnowledgeGetPageRevisionResult = {
+    id: string;
+    title: string;
+    markdown: string;
+    createdAt: string;
+    organizationId: string;
+};
+
+export type KnowledgeListPageRevisionsResult = Array<{
+    createdAt: string;
+    createdByMemberId: null | string;
+    id: string;
+    title: string;
+    organizationId?: string;
+}>;
+
+export type KnowledgeListPagesResult = Array<{
+    archivedAt: null | string;
+    metadata: string;
+    audience: 'public' | 'staff';
+    createdAt: string;
+    draftUpdatedAt: null | string;
+    id: string;
+    parentId: null | string;
+    plainText: string;
+    position: number;
+    publishedAt: null | string;
+    slug: string;
+    title: string;
+    updatedAt: string;
+    organizationId?: string;
+}>;
+
+export type KnowledgeMovePageResult = {
+    markdown: string;
+    renderedMarkdown: string;
+    publicPreviewMarkdown: string;
+    publishedMarkdown: null | string;
+    widgets: Array<{
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    }>;
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    metadata: string;
+    slug: string;
+    organizationId: string;
+    createdByMemberId: null | string;
+    title: string;
+    position: number;
+    updatedByMemberId: null | string;
+    parentId: null | string;
+    plainText: string;
+    archivedAt: null | string;
+    publishedAt: null | string;
+    publishedContentOid: null | string;
+    publishedTitle: null | string;
+    publishedPlainText: null | string;
+    publishedUpdatedAt: null | string;
+    audience: 'public' | 'staff';
+    publishedMetadata: null | string;
+};
+
+export type KnowledgePublishPageResult = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    metadata: string;
+    slug: string;
+    organizationId: string;
+    createdByMemberId: null | string;
+    title: string;
+    position: number;
+    updatedByMemberId: null | string;
+    parentId: null | string;
+    plainText: string;
+    archivedAt: null | string;
+    publishedAt: null | string;
+    publishedContentOid: null | string;
+    publishedTitle: null | string;
+    publishedPlainText: null | string;
+    publishedUpdatedAt: null | string;
+    audience: 'public' | 'staff';
+    publishedMetadata: null | string;
+    markdown: string;
+    publishedMarkdown: null | string;
+    renderedMarkdown: string;
+    publicPreviewMarkdown: string;
+    widgets: Array<{
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    }>;
+};
+
+export type KnowledgeRestorePageRevisionResult = {
+    draft: null;
+    page: {
+        id: string;
+        createdAt: string;
+        updatedAt: string;
+        metadata: string;
+        slug: string;
+        organizationId: string;
+        createdByMemberId: null | string;
+        title: string;
+        position: number;
+        updatedByMemberId: null | string;
+        parentId: null | string;
+        plainText: string;
+        archivedAt: null | string;
+        publishedAt: null | string;
+        publishedContentOid: null | string;
+        publishedTitle: null | string;
+        publishedPlainText: null | string;
+        publishedUpdatedAt: null | string;
+        audience: 'public' | 'staff';
+        publishedMetadata: null | string;
+        markdown: string;
+        publishedMarkdown: null | string;
+        renderedMarkdown: string;
+        publicPreviewMarkdown: string;
+        widgets: Array<{
+            id: string;
+            revision: number;
+            title: string;
+            description: string;
+            html: string;
+            defaultProps: string;
+        }>;
+    };
+};
+
+export type KnowledgeSavePageDraftResult = {
+    draft: null;
+    page: {
+        id: string;
+        createdAt: string;
+        updatedAt: string;
+        metadata: string;
+        slug: string;
+        organizationId: string;
+        createdByMemberId: null | string;
+        title: string;
+        position: number;
+        updatedByMemberId: null | string;
+        parentId: null | string;
+        plainText: string;
+        archivedAt: null | string;
+        publishedAt: null | string;
+        publishedContentOid: null | string;
+        publishedTitle: null | string;
+        publishedPlainText: null | string;
+        publishedUpdatedAt: null | string;
+        audience: 'public' | 'staff';
+        publishedMetadata: null | string;
+        markdown: string;
+        publishedMarkdown: null | string;
+        renderedMarkdown: string;
+        publicPreviewMarkdown: string;
+        widgets: Array<{
+            id: string;
+            revision: number;
+            title: string;
+            description: string;
+            html: string;
+            defaultProps: string;
+        }>;
+    };
+};
+
+export type KnowledgeSearchPagesResult = Array<{
+    id: string;
+    parentId: null | string;
+    plainText: string;
+    slug: string;
+    title: string;
+    updatedAt: string;
+    organizationId?: string;
+}>;
+
+export type KnowledgeUnpublishPageResult = {
+    id: string;
+    createdAt: string;
+    updatedAt: string;
+    metadata: string;
+    slug: string;
+    organizationId: string;
+    createdByMemberId: null | string;
+    title: string;
+    position: number;
+    updatedByMemberId: null | string;
+    parentId: null | string;
+    plainText: string;
+    archivedAt: null | string;
+    publishedAt: null | string;
+    publishedContentOid: null | string;
+    publishedTitle: null | string;
+    publishedPlainText: null | string;
+    publishedUpdatedAt: null | string;
+    audience: 'public' | 'staff';
+    publishedMetadata: null | string;
+    markdown: string;
+    publishedMarkdown: null | string;
+    renderedMarkdown: string;
+    publicPreviewMarkdown: string;
+    widgets: Array<{
+        id: string;
+        revision: number;
+        title: string;
+        description: string;
+        html: string;
+        defaultProps: string;
+    }>;
+};
+
+export type KnowledgeUpdatePageDraftResult = {
+    draft: null | {
+        createdAt: string;
+        updatedAt: string;
+        organizationId: string;
+        title: string;
+        updatedByMemberId: null | string;
+        plainText: string;
+        pageId: string;
+        markdown: string;
+    };
+    page: {
+        markdown: string;
+        renderedMarkdown: string;
+        publicPreviewMarkdown: string;
+        publishedMarkdown: null | string;
+        widgets: Array<{
+            id: string;
+            revision: number;
+            title: string;
+            description: string;
+            html: string;
+            defaultProps: string;
+        }>;
+        id: string;
+        createdAt: string;
+        updatedAt: string;
+        metadata: string;
+        slug: string;
+        organizationId: string;
+        createdByMemberId: null | string;
+        title: string;
+        position: number;
+        updatedByMemberId: null | string;
+        parentId: null | string;
+        plainText: string;
+        archivedAt: null | string;
+        publishedAt: null | string;
+        publishedContentOid: null | string;
+        publishedTitle: null | string;
+        publishedPlainText: null | string;
+        publishedUpdatedAt: null | string;
+        audience: 'public' | 'staff';
+        publishedMetadata: null | string;
+    };
+};
+
+export type KnowledgeUpdateSettingsResult = {
+    organization: {
+        id: string;
+        logo: null | string;
+        name: string;
+        slug: string;
+    };
+    settings: {
+        theme?: {
+            accent: string;
+            font: 'sans' | 'serif' | 'mono';
+            layout: 'docs' | 'help-center';
+            welcome: string;
+            defaultLocale: string;
+            defaultSeason: string;
+            discordUrl: string;
+        };
+        description: null | string;
+        enabled: boolean;
+        title: null | string;
+    };
+};
+
+export type IntegrationsGetPostHogSupportIdentityResult = null | {
+    distinctId: string;
+    identityHash: string;
+};
+
+export type NotificationsGetSettingsResult = {
+    email: string;
+    emailVerified: boolean;
+    hasPreference: boolean;
+    preference: {
+        chatMentionEmailDelayMinutes: number;
+        chatMentionEmailEnabled: boolean;
+        chatMentionPushEnabled: boolean;
+        eventChannels: {
+            email: Array<'access.request.created' | 'automation.failed' | 'backup.failed' | 'server.offline' | 'server.recovered' | 'server.flapping'>;
+            push: Array<'access.request.created' | 'automation.failed' | 'backup.failed' | 'server.offline' | 'server.recovered' | 'server.flapping'>;
+        };
+        serverScope: 'all' | 'selected';
+        quietHoursStart: null | string;
+        quietHoursEnd: null | string;
+        quietHoursTimezone: string;
+        criticalBreakthrough: boolean;
+        digestEnabled: boolean;
+        digestWeekday: number;
+        digestTime: string;
+        digestTimezone: string;
+    };
+    pushConfigured: boolean;
+    selectedServerIds: Array<string>;
+    servers: Array<{
+        id: string;
+        name: string;
+    }>;
+    subscriptions: Array<{
+        createdAt: string;
+        deviceName: string;
+        endpointHash: string;
+        id: string;
+        lastUsedAt: null | string;
+    }>;
+    vapidPublicKey: null | string;
+    organizationId: string;
+};
+
+export type NotificationsSendTestResult = {
+    queued: boolean;
+};
+
+export type NotificationsSubscribePushResult = {
+    id: string;
+};
+
+export type NotificationsUnsubscribePushResult = {
+    success: boolean;
+};
+
+export type NotificationsUpdatePreferencesResult = {
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    memberId: string;
+    quietHoursStart: null | string;
+    quietHoursEnd: null | string;
+    quietHoursTimezone: string;
+    chatMentionEmailEnabled: boolean;
+    chatMentionPushEnabled: boolean;
+    chatMentionEmailDelayMinutes: number;
+    eventChannels: Array<string> | {
+        email: Array<string>;
+        push: Array<string>;
+    };
+    serverScope: string;
+    criticalBreakthrough: boolean;
+    digestEnabled: boolean;
+    digestWeekday: number;
+    digestTime: string;
+    digestTimezone: string;
+} | {
+    chatMentionEmailDelayMinutes: number;
+    chatMentionEmailEnabled: boolean;
+    chatMentionPushEnabled: boolean;
+    eventChannels: {
+        email: Array<'access.request.created' | 'automation.failed' | 'backup.failed' | 'server.offline' | 'server.recovered' | 'server.flapping'>;
+        push: Array<'access.request.created' | 'automation.failed' | 'backup.failed' | 'server.offline' | 'server.recovered' | 'server.flapping'>;
+    };
+    serverScope: 'all' | 'selected';
+    selectedServerIds: Array<string>;
+    quietHoursStart: null | string;
+    quietHoursEnd: null | string;
+    quietHoursTimezone: string;
+    criticalBreakthrough: boolean;
+    digestEnabled: boolean;
+    digestWeekday: number;
+    digestTime: string;
+    digestTimezone: string;
+    organizationId?: string;
+    organizationSlug?: string;
+};
+
+export type OcelotAuthorizeToolActionResult = {
+    allowed: boolean;
+    kind?: 'permission_denied' | 'plan_limit' | 'feature_disabled';
+    reason?: string;
+    error?: string;
+    yoloMode: boolean;
+    requiresConfirmation: boolean;
+    quotaWeight: number;
+    executionToken?: string;
+    completed?: false | true;
+    released?: false | true;
+    usageLimit?: {
+        current: number;
+        limit: number;
+    };
+};
+
+export type OcelotCancelRunResult = {
+    stopped: boolean;
+};
+
+export type OcelotCompleteToolActionResult = {
+    allowed: boolean;
+    kind?: 'permission_denied' | 'plan_limit' | 'feature_disabled';
+    reason?: string;
+    error?: string;
+    yoloMode: boolean;
+    requiresConfirmation: boolean;
+    quotaWeight: number;
+    executionToken?: string;
+    completed?: false | true;
+    released?: false | true;
+    usageLimit?: {
+        current: number;
+        limit: number;
+    };
+};
+
+export type OcelotCreateOcelotThreadResult = {
+    threadId: string;
+    organizationId: string;
+};
+
+export type OcelotDeleteNoteResult = {
+    success: boolean;
+};
+
+export type OcelotDeleteOcelotThreadResult = {
+    success: boolean;
+};
+
+export type OcelotGetOcelotChatPolicyResult = {
+    enabled: boolean;
+    emergencyStop: boolean;
+    yoloMode: boolean;
+    organizationId: string;
+};
+
+export type OcelotGetOcelotConfigResult = {
+    enabled: boolean;
+    allowConsole: boolean;
+    allowFiles: boolean;
+    allowPlayers: boolean;
+    allowCommands: boolean;
+    allowWeb: boolean;
+    allowDatabases: boolean;
+    allowShell: boolean;
+    allowProcesses: boolean;
+    allowDocker: boolean;
+    allowPodman: boolean;
+    allowKubernetes: boolean;
+    allowServices: boolean;
+    allowEvents: boolean;
+    allowPlugins: boolean;
+    allowPermissions: boolean;
+    allowEconomy: boolean;
+    allowPlayerAdmin: boolean;
+    allowServerLifecycle: boolean;
+    yoloMode: boolean;
+    emergencyStop: boolean;
+    dailyAiQueryHardLimit: null | number;
+    responseStyle: 'balanced' | 'concise' | 'detailed';
+    customInstructions: null | string;
+    organizationId: string;
+};
+
+export type OcelotGetOcelotThreadResult = {
+    thread?: {
+        createdAt: string;
+        id: string;
+        title: string;
+        updatedAt: string;
+    };
+    organizationId: string;
+} | {
+    thread: {
+        id: string;
+        title: null | string;
+        createdAt: string;
+        updatedAt: string;
+    };
+    organizationId: string;
+};
+
+export type OcelotGetOcelotUsageStatsResult = {
+    noteCount: number;
+    limits: {
+        aiQueriesPerDay: null | number;
+        toolActionsPerDay: null | number;
+        maxNotes: null | number;
+        imageAnalysesPerDay: null | number;
+    };
+    plan: null | string;
+    today: {
+        aiQueries: number;
+        imageAnalyses: number;
+        toolActions: number;
+    };
+    organizationId: string;
+};
+
+export type OcelotListNotesResult = {
+    notes: Array<{
+        content: string;
+        createdAt: string;
+        id: string;
+        tags: null | Array<string>;
+        title: string;
+        updatedAt: string;
+    }>;
+    page: number;
+    pageSize: number;
+    total: number;
+    organizationId: string;
+} | {
+    notes: Array<{
+        id: string;
+        title: string;
+        content: string;
+        tags: null | string;
+        createdAt: string;
+        updatedAt: string;
+    }>;
+    total: number;
+    page: number;
+    pageSize: number;
+    organizationId: string;
+};
+
+export type OcelotListOcelotThreadsResult = Array<{
+    id: string;
+    title: null | string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId?: string;
+}>;
+
+export type OcelotRenameOcelotThreadResult = {
+    id: string;
+    title: null | string;
+    organizationId: string;
+};
+
+export type OcelotReleaseToolActionResult = {
+    allowed: boolean;
+    kind?: 'permission_denied' | 'plan_limit' | 'feature_disabled';
+    reason?: string;
+    error?: string;
+    yoloMode: boolean;
+    requiresConfirmation: boolean;
+    quotaWeight: number;
+    executionToken?: string;
+    completed?: false | true;
+    released?: false | true;
+    usageLimit?: {
+        current: number;
+        limit: number;
+    };
+};
+
+export type OcelotSaveNoteResult = {
+    saved: boolean;
+    noteId: null | string;
+};
+
+export type OcelotUpdateNoteResult = {
+    success: boolean;
+};
+
+export type OcelotUpdateOcelotConfigResult = {
+    success: boolean;
+};
+
+export type OrganizationsListCustomDomainsResult = {
+    enabled: boolean;
+    disabledReason: null | 'demo' | 'not_configured';
+    domains: Array<{
+        dnsRecords: Array<{
+            type: 'TXT' | 'CNAME';
+            name: string;
+            value: string;
+        }>;
+        provisioned: boolean;
+        status: 'pending' | 'active' | 'deleting';
+        id: string;
+        organizationId: string;
+        product: 'status' | 'knowledge' | 'verify' | 'oauth';
+        hostname: string;
+        sslStatus: null | string;
+        lastCheckedAt: null | string;
+        verifiedAt: null | string;
+        createdAt: string;
+    }>;
+    organizationId: string;
+};
+
+export type OrganizationsAddCustomDomainResult = {
+    id: string;
+};
+
+export type OrganizationsCheckCustomDomainResult = {
+    outcome: 'ownership_missing' | 'certificate_pending' | 'connected' | 'removed';
+};
+
+export type OrganizationsRemoveCustomDomainResult = {
+    success: boolean;
+};
+
+export type OrganizationsGetDomainConnectAvailabilityResult = {
+    available: boolean;
+};
+
+export type OrganizationsCreateDomainConnectUrlResult = {
+    url: string;
+};
+
+export type OrganizationsApproveAccessRequestResult = {
+    grantId: string;
+    success: boolean;
+};
+
+export type OrganizationsCreateGameOAuthClientResult = {
+    client: {
+        clientSecretPrefix: string;
+        createdAt: string;
+        enabled: boolean;
+        id: string;
+        name: string;
+        organizationId: string;
+        publicClientId: string;
+        redirectUris: Array<string>;
+        updatedAt: string;
+        verifierScope: 'organization' | 'selected_servers';
+        verifierServers: Array<{
+            id: string;
+            name: string;
+        }>;
+    };
+    clientSecret: string;
+};
+
+export type OrganizationsCreateAccessGrantResult = {
+    grantId: string;
+    success: boolean;
+};
+
+export type OrganizationsCreateAccessRequestResult = {
+    requestGrant: {
+        $typeName: 'enderdash.protocol.AuthorizationGrant';
+        $unknown?: Array<{
+            no: number;
+            wireType: 0 | 1 | 2 | 3 | 4 | 5;
+            data: {
+                [key: string]: number;
+            };
+        }>;
+        grantId?: {
+            $typeName: 'enderdash.protocol.Uuid';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            mostSignificantBits: string;
+            leastSignificantBits: string;
+        };
+        effect: 0 | 1 | 2;
+        actions: Array<0 | 10 | 11 | 12 | 13 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 100 | 101 | 102 | 103 | 104 | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 | 128 | 130 | 131 | 132 | 133 | 134 | 135 | 136 | 137 | 138 | 139 | 140 | 141 | 142 | 143 | 144 | 145 | 146 | 147 | 148 | 149 | 150 | 151 | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 167 | 168 | 169 | 170 | 171 | 172 | 173 | 175 | 176 | 177 | 178 | 179 | 180 | 181 | 182 | 190 | 191 | 192 | 193 | 194 | 195 | 196 | 197 | 198 | 199 | 206 | 207 | 208 | 209 | 200 | 201 | 202 | 203 | 204 | 205 | 210 | 211 | 212 | 213 | 214 | 215 | 217 | 218 | 219 | 220 | 221 | 222 | 223 | 224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237 | 238 | 239 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 | 256 | 257 | 258 | 259 | 260 | 261 | 262 | 263 | 264 | 266 | 267 | 268 | 269 | 270 | 271>;
+        constraints?: {
+            $typeName: 'enderdash.protocol.GrantConstraints';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            expiresAt?: {
+                $typeName: 'google.protobuf.Timestamp';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                seconds: string;
+                nanos: number;
+            };
+            maxBytes?: string;
+            maxRows?: number;
+        };
+        scope: {
+            value: {
+                $typeName: 'enderdash.protocol.AnyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+            };
+            case: 'any';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FileScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                paths: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+            };
+            case: 'file';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.CommandScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                commandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                executableMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                cwd: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+                shellMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowRawTerminal: boolean;
+                allowInteractive: boolean;
+                allowReconnect: boolean;
+            };
+            case: 'command';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EventScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                categories: Array<0 | 1 | 2 | 3 | 4 | 5>;
+                types: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21>;
+                includePlayerIdentity: boolean;
+                includeMessageText: boolean;
+                includeCommandText: boolean;
+                includeCoordinates: boolean;
+                includeDetails: boolean;
+            };
+            case: 'event';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServerInfoScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                fields: Array<0 | 74 | 75 | 76 | 77 | 78 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 66 | 67 | 68 | 69 | 70 | 71 | 72>;
+            };
+            case: 'serverInfo';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DatabaseScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                schemas: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                objectNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'database';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ProcessScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pids: Array<string>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedSignals: Array<0 | 1 | 2>;
+            };
+            case: 'process';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServiceScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'service';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DockerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'docker';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.UserScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'user';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'player';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerAdminScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                fields: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'playerAdmin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AutomationScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowShellActions: boolean;
+                allowWebRequestActions: boolean;
+                allowGameCommandActions: boolean;
+            };
+            case: 'automation';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PluginScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pluginIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providerProjectIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'plugin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AnalyticsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceDomains: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                dimensions: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowPii: boolean;
+                maxRange?: {
+                    $typeName: 'google.protobuf.Duration';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    seconds: string;
+                    nanos: number;
+                };
+                maxRows?: number;
+            };
+            case: 'analytics';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.LuckPermsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                holderTypes: Array<0 | 1 | 2>;
+                holderIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                groupNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                trackNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                nodeMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'luckperms';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.VaultScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'vault';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EssentialsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                includeHomes: boolean;
+                includeJails: boolean;
+                includeWarps: boolean;
+            };
+            case: 'essentials';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ChunkyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                shapes: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                patterns: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'chunky';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FactionsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                playerUuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                playerNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                factionTags: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'factions';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.KubernetesScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                namespaces: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceKinds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'kubernetes';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PodmanScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedPodActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8>;
+            };
+            case: 'podman';
+        } | {
+            case?: null;
+            value?: null;
+        };
+    };
+    id: string;
+    createdAt: string;
+    organizationId: string;
+    status: string;
+    memberId: string;
+    serverId: null | string;
+    reason: null | string;
+    requestedByMemberId: string;
+    approvedByMemberId: null | string;
+    createdGrantId: null | string;
+    resolvedAt: null | string;
+};
+
+export type OrganizationsDenyAccessRequestResult = {
+    success: boolean;
+};
+
+export type OrganizationsDeleteGameOAuthClientResult = {
+    clientId: string;
+    publicClientId: string;
+};
+
+export type OrganizationsGetCurrentOrganizationMemberInfoResult = null | {
+    id: string;
+    role: string;
+    userId: string;
+    organizationId: null | string;
+};
+
+export type OrganizationsGetOrganizationOverviewResult = {
+    players: {
+        now: number;
+        peak: number;
+        maxPlayers: null | number;
+        windowStart: string;
+        windowEnd: string;
+        series: Array<{
+            t: string;
+            players: number;
+        }>;
+        servers: Array<{
+            serverId: string;
+            online: number;
+            maxPlayers: null | number;
+            countsTowardNetwork: boolean;
+            points: Array<number>;
+        }>;
+    };
+    uptime: {
+        uptimeFraction: number;
+        servers: Array<{
+            serverId: string;
+            uptimeFraction: number;
+            restarts: number;
+        }>;
+    };
+    organizationId: null | string;
+};
+
+export type OrganizationsGetOrganizationRouteAccessResult = {
+    accessDenied: boolean;
+    exists: boolean;
+    organization: null | {
+        createdAt: string;
+        id: string;
+        logo: null | string;
+        name: string;
+        slug: string;
+    };
+    organizationId: null | string;
+};
+
+export type OrganizationsGetOrganizationSubscriptionResult = {
+    exists: false;
+    organizationId: string;
+} | {
+    active: boolean;
+    displayName: string;
+    exists: true;
+    features: null | {
+        hostTerminal: boolean;
+        networkView: boolean;
+        databaseManagement: boolean;
+        dockerManagement: boolean;
+        podmanManagement: boolean;
+        kubernetesManagement: boolean;
+        permissionsEditor: boolean;
+        teamCollaboration: boolean;
+    };
+    serverLimit: null | number;
+    serverLimitLabel: null | string;
+    staffCount: number;
+    staffLimit: null | number;
+    staffLimitExceeded: boolean;
+    periodEnd: string;
+    periodStart: string;
+    trialEnd: null | string;
+    trialStart: null | string;
+    cancelAtPeriodEnd: boolean;
+    id: string;
+    plan: 'pro';
+    referenceId: string;
+    status: 'active' | 'trialing';
+    organizationId: string;
+} | {
+    active: boolean;
+    displayName: string;
+    exists: true;
+    features: null | {
+        hostTerminal: boolean;
+        networkView: boolean;
+        databaseManagement: boolean;
+        dockerManagement: boolean;
+        podmanManagement: boolean;
+        kubernetesManagement: boolean;
+        permissionsEditor: boolean;
+        teamCollaboration: boolean;
+    };
+    serverLimit: null | number;
+    serverLimitLabel: null | string;
+    staffCount: number;
+    staffLimit: null | number;
+    staffLimitExceeded: boolean;
+    id: string;
+    plan: string;
+    referenceId: string;
+    stripeCustomerId: null | string;
+    stripeSubscriptionId: null | string;
+    status: string;
+    periodStart: null | string;
+    periodEnd: null | string;
+    trialStart: null | string;
+    trialEnd: null | string;
+    cancelAtPeriodEnd: null | false | true;
+    cancelAt: null | string;
+    canceledAt: null | string;
+    endedAt: null | string;
+    seats: null | number;
+    billingInterval: null | string;
+    stripeScheduleId: null | string;
+    organizationId: string;
+};
+
+export type OrganizationsGetStatusPageConfigResult = null | {
+    organization: {
+        id: string;
+        logo: null | string;
+        name: string;
+        slug: string;
+    };
+    settings: {
+        description: null | string;
+        enabled: boolean;
+        showServerPlayers: boolean;
+        showTotalPlayers: boolean;
+        showTps: boolean;
+        showUptime: boolean;
+        title: null | string;
+    };
+    servers: Array<{
+        config: {
+            serverId: string;
+            showTps: boolean;
+            visible: boolean;
+            includeInTotalPlayers: boolean;
+            showOnlineState: boolean;
+            showPlayerCount: boolean;
+            position: number;
+            displayName?: null | string;
+        };
+        isOnline: boolean;
+        lastSeenAt: null | string;
+        gameVersion: null | string;
+        name: string;
+        serverId: string;
+        serverType: null | string;
+        supportsPlayerCounts: null | false | true;
+    }>;
+    organizationId: string;
+};
+
+export type OrganizationsListAccessGrantsResult = Array<{
+    grant: {
+        $typeName: 'enderdash.protocol.AuthorizationGrant';
+        $unknown?: Array<{
+            no: number;
+            wireType: 0 | 1 | 2 | 3 | 4 | 5;
+            data: {
+                [key: string]: number;
+            };
+        }>;
+        grantId?: {
+            $typeName: 'enderdash.protocol.Uuid';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            mostSignificantBits: string;
+            leastSignificantBits: string;
+        };
+        effect: 0 | 1 | 2;
+        actions: Array<0 | 10 | 11 | 12 | 13 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 100 | 101 | 102 | 103 | 104 | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 | 128 | 130 | 131 | 132 | 133 | 134 | 135 | 136 | 137 | 138 | 139 | 140 | 141 | 142 | 143 | 144 | 145 | 146 | 147 | 148 | 149 | 150 | 151 | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 167 | 168 | 169 | 170 | 171 | 172 | 173 | 175 | 176 | 177 | 178 | 179 | 180 | 181 | 182 | 190 | 191 | 192 | 193 | 194 | 195 | 196 | 197 | 198 | 199 | 206 | 207 | 208 | 209 | 200 | 201 | 202 | 203 | 204 | 205 | 210 | 211 | 212 | 213 | 214 | 215 | 217 | 218 | 219 | 220 | 221 | 222 | 223 | 224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237 | 238 | 239 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 | 256 | 257 | 258 | 259 | 260 | 261 | 262 | 263 | 264 | 266 | 267 | 268 | 269 | 270 | 271>;
+        constraints?: {
+            $typeName: 'enderdash.protocol.GrantConstraints';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            expiresAt?: {
+                $typeName: 'google.protobuf.Timestamp';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                seconds: string;
+                nanos: number;
+            };
+            maxBytes?: string;
+            maxRows?: number;
+        };
+        scope: {
+            value: {
+                $typeName: 'enderdash.protocol.AnyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+            };
+            case: 'any';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FileScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                paths: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+            };
+            case: 'file';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.CommandScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                commandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                executableMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                cwd: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+                shellMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowRawTerminal: boolean;
+                allowInteractive: boolean;
+                allowReconnect: boolean;
+            };
+            case: 'command';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EventScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                categories: Array<0 | 1 | 2 | 3 | 4 | 5>;
+                types: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21>;
+                includePlayerIdentity: boolean;
+                includeMessageText: boolean;
+                includeCommandText: boolean;
+                includeCoordinates: boolean;
+                includeDetails: boolean;
+            };
+            case: 'event';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServerInfoScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                fields: Array<0 | 74 | 75 | 76 | 77 | 78 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 66 | 67 | 68 | 69 | 70 | 71 | 72>;
+            };
+            case: 'serverInfo';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DatabaseScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                schemas: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                objectNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'database';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ProcessScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pids: Array<string>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedSignals: Array<0 | 1 | 2>;
+            };
+            case: 'process';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServiceScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'service';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DockerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'docker';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.UserScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'user';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'player';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerAdminScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                fields: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'playerAdmin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AutomationScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowShellActions: boolean;
+                allowWebRequestActions: boolean;
+                allowGameCommandActions: boolean;
+            };
+            case: 'automation';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PluginScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pluginIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providerProjectIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'plugin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AnalyticsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceDomains: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                dimensions: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowPii: boolean;
+                maxRange?: {
+                    $typeName: 'google.protobuf.Duration';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    seconds: string;
+                    nanos: number;
+                };
+                maxRows?: number;
+            };
+            case: 'analytics';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.LuckPermsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                holderTypes: Array<0 | 1 | 2>;
+                holderIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                groupNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                trackNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                nodeMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'luckperms';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.VaultScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'vault';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EssentialsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                includeHomes: boolean;
+                includeJails: boolean;
+                includeWarps: boolean;
+            };
+            case: 'essentials';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ChunkyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                shapes: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                patterns: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'chunky';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FactionsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                playerUuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                playerNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                factionTags: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'factions';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.KubernetesScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                namespaces: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceKinds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'kubernetes';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PodmanScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedPodActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8>;
+            };
+            case: 'podman';
+        } | {
+            case?: null;
+            value?: null;
+        };
+    };
+    id: string;
+    organizationId: string;
+    memberId: string;
+    serverId: null | string;
+    reason: null | string;
+    createdByMemberId: null | string;
+    createdAt: string;
+    updatedAt: string;
+}>;
+
+export type OrganizationsListOrganizationTeamResult = Array<{
+    memberId: string;
+    userId: string;
+    name: string;
+    email: string;
+    image: null | string;
+    role: string;
+    joinedAt: string;
+    lastActiveAt: null | string;
+    actionsThisWeek: number;
+    organizationId?: null | string;
+}>;
+
+export type OrganizationsListAccessRequestsResult = Array<{
+    requestGrant: {
+        $typeName: 'enderdash.protocol.AuthorizationGrant';
+        $unknown?: Array<{
+            no: number;
+            wireType: 0 | 1 | 2 | 3 | 4 | 5;
+            data: {
+                [key: string]: number;
+            };
+        }>;
+        grantId?: {
+            $typeName: 'enderdash.protocol.Uuid';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            mostSignificantBits: string;
+            leastSignificantBits: string;
+        };
+        effect: 0 | 1 | 2;
+        actions: Array<0 | 10 | 11 | 12 | 13 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 100 | 101 | 102 | 103 | 104 | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 | 128 | 130 | 131 | 132 | 133 | 134 | 135 | 136 | 137 | 138 | 139 | 140 | 141 | 142 | 143 | 144 | 145 | 146 | 147 | 148 | 149 | 150 | 151 | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 167 | 168 | 169 | 170 | 171 | 172 | 173 | 175 | 176 | 177 | 178 | 179 | 180 | 181 | 182 | 190 | 191 | 192 | 193 | 194 | 195 | 196 | 197 | 198 | 199 | 206 | 207 | 208 | 209 | 200 | 201 | 202 | 203 | 204 | 205 | 210 | 211 | 212 | 213 | 214 | 215 | 217 | 218 | 219 | 220 | 221 | 222 | 223 | 224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237 | 238 | 239 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 | 256 | 257 | 258 | 259 | 260 | 261 | 262 | 263 | 264 | 266 | 267 | 268 | 269 | 270 | 271>;
+        constraints?: {
+            $typeName: 'enderdash.protocol.GrantConstraints';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            expiresAt?: {
+                $typeName: 'google.protobuf.Timestamp';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                seconds: string;
+                nanos: number;
+            };
+            maxBytes?: string;
+            maxRows?: number;
+        };
+        scope: {
+            value: {
+                $typeName: 'enderdash.protocol.AnyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+            };
+            case: 'any';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FileScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                paths: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+            };
+            case: 'file';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.CommandScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                commandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                executableMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                cwd: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+                shellMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowRawTerminal: boolean;
+                allowInteractive: boolean;
+                allowReconnect: boolean;
+            };
+            case: 'command';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EventScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                categories: Array<0 | 1 | 2 | 3 | 4 | 5>;
+                types: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21>;
+                includePlayerIdentity: boolean;
+                includeMessageText: boolean;
+                includeCommandText: boolean;
+                includeCoordinates: boolean;
+                includeDetails: boolean;
+            };
+            case: 'event';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServerInfoScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                fields: Array<0 | 74 | 75 | 76 | 77 | 78 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 66 | 67 | 68 | 69 | 70 | 71 | 72>;
+            };
+            case: 'serverInfo';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DatabaseScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                schemas: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                objectNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'database';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ProcessScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pids: Array<string>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedSignals: Array<0 | 1 | 2>;
+            };
+            case: 'process';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServiceScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'service';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DockerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'docker';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.UserScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'user';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'player';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerAdminScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                fields: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'playerAdmin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AutomationScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowShellActions: boolean;
+                allowWebRequestActions: boolean;
+                allowGameCommandActions: boolean;
+            };
+            case: 'automation';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PluginScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pluginIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providerProjectIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'plugin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AnalyticsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceDomains: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                dimensions: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowPii: boolean;
+                maxRange?: {
+                    $typeName: 'google.protobuf.Duration';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    seconds: string;
+                    nanos: number;
+                };
+                maxRows?: number;
+            };
+            case: 'analytics';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.LuckPermsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                holderTypes: Array<0 | 1 | 2>;
+                holderIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                groupNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                trackNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                nodeMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'luckperms';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.VaultScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'vault';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EssentialsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                includeHomes: boolean;
+                includeJails: boolean;
+                includeWarps: boolean;
+            };
+            case: 'essentials';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ChunkyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                shapes: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                patterns: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'chunky';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FactionsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                playerUuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                playerNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                factionTags: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'factions';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.KubernetesScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                namespaces: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceKinds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'kubernetes';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PodmanScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedPodActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8>;
+            };
+            case: 'podman';
+        } | {
+            case?: null;
+            value?: null;
+        };
+    };
+    memberLabel: null | string;
+    id: string;
+    organizationId: string;
+    memberId: string;
+    serverId: null | string;
+    requestedByMemberId: string;
+    reason: null | string;
+    status: string;
+    approvedByMemberId: null | string;
+    createdGrantId: null | string;
+    createdAt: string;
+    resolvedAt: null | string;
+}>;
+
+export type OrganizationsListGameOAuthClientsResult = {
+    authorizeEndpoint: string;
+    clients: Array<{
+        clientSecretPrefix: string;
+        createdAt: string;
+        enabled: boolean;
+        id: string;
+        name: string;
+        organizationId: string;
+        publicClientId: string;
+        redirectUris: Array<string>;
+        updatedAt: string;
+        verifierScope: 'organization' | 'selected_servers';
+        verifierServers: Array<{
+            id: string;
+            name: string;
+        }>;
+    }>;
+    discoveryEndpoint: string;
+    issuerBaseUrl: string;
+    jwksEndpoint: string;
+    tokenEndpoint: string;
+    userinfoEndpoint: string;
+    verifierServers: Array<{
+        id: string;
+        name: string;
+    }>;
+    organizationId: string;
+};
+
+export type OrganizationsListServersForAccessControlResult = Array<{
+    id: string;
+    name: string;
+    organizationId?: string;
+}>;
+
+export type OrganizationsRevokeAccessGrantResult = {
+    success: boolean;
+};
+
+export type OrganizationsRotateGameOAuthClientSecretResult = {
+    clientId: string;
+    clientSecret: string;
+    clientSecretPrefix: string;
+    publicClientId: string;
+    updatedAt: string;
+};
+
+export type OrganizationsUpdateStatusPageConfigResult = null | {
+    organization: {
+        id: string;
+        logo: null | string;
+        name: string;
+        slug: string;
+    };
+    settings: {
+        description: null | string;
+        enabled: boolean;
+        showServerPlayers: boolean;
+        showTotalPlayers: boolean;
+        showTps: boolean;
+        showUptime: boolean;
+        title: null | string;
+    };
+    servers: Array<{
+        config: {
+            serverId: string;
+            showTps: boolean;
+            visible: boolean;
+            includeInTotalPlayers: boolean;
+            showOnlineState: boolean;
+            showPlayerCount: boolean;
+            position: number;
+            displayName?: null | string;
+        };
+        isOnline: boolean;
+        lastSeenAt: null | string;
+        gameVersion: null | string;
+        name: string;
+        serverId: string;
+        serverType: null | string;
+        supportsPlayerCounts: null | false | true;
+    }>;
+};
+
+export type OrganizationsUpdateGameOAuthClientResult = {
+    client: {
+        clientSecretPrefix: string;
+        createdAt: string;
+        enabled: boolean;
+        id: string;
+        name: string;
+        organizationId: string;
+        publicClientId: string;
+        redirectUris: Array<string>;
+        updatedAt: string;
+        verifierScope: 'organization' | 'selected_servers';
+        verifierServers: Array<{
+            id: string;
+            name: string;
+        }>;
+    };
+};
+
+export type ServersCreateConsoleCommandBookmarkResult = {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    description: null | string;
+    createdByMemberId: null | string;
+    position: number;
+    command: string;
+};
+
+export type ServersCreateFileAccessRequestResult = {
+    requestGrant: {
+        $typeName: 'enderdash.protocol.AuthorizationGrant';
+        $unknown?: Array<{
+            no: number;
+            wireType: 0 | 1 | 2 | 3 | 4 | 5;
+            data: {
+                [key: string]: number;
+            };
+        }>;
+        grantId?: {
+            $typeName: 'enderdash.protocol.Uuid';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            mostSignificantBits: string;
+            leastSignificantBits: string;
+        };
+        effect: 0 | 1 | 2;
+        actions: Array<0 | 10 | 11 | 12 | 13 | 20 | 21 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 58 | 59 | 60 | 61 | 62 | 63 | 64 | 65 | 66 | 67 | 68 | 69 | 70 | 71 | 72 | 73 | 80 | 81 | 82 | 83 | 84 | 85 | 86 | 87 | 88 | 89 | 90 | 100 | 101 | 102 | 103 | 104 | 110 | 111 | 112 | 113 | 114 | 115 | 116 | 117 | 118 | 119 | 120 | 121 | 122 | 123 | 124 | 125 | 126 | 127 | 128 | 130 | 131 | 132 | 133 | 134 | 135 | 136 | 137 | 138 | 139 | 140 | 141 | 142 | 143 | 144 | 145 | 146 | 147 | 148 | 149 | 150 | 151 | 152 | 153 | 154 | 155 | 156 | 157 | 158 | 159 | 160 | 161 | 162 | 163 | 164 | 165 | 166 | 167 | 168 | 169 | 170 | 171 | 172 | 173 | 175 | 176 | 177 | 178 | 179 | 180 | 181 | 182 | 190 | 191 | 192 | 193 | 194 | 195 | 196 | 197 | 198 | 199 | 206 | 207 | 208 | 209 | 200 | 201 | 202 | 203 | 204 | 205 | 210 | 211 | 212 | 213 | 214 | 215 | 217 | 218 | 219 | 220 | 221 | 222 | 223 | 224 | 225 | 226 | 227 | 228 | 229 | 230 | 231 | 232 | 233 | 234 | 235 | 236 | 237 | 238 | 239 | 241 | 242 | 243 | 244 | 245 | 246 | 247 | 248 | 249 | 250 | 251 | 252 | 253 | 254 | 255 | 256 | 257 | 258 | 259 | 260 | 261 | 262 | 263 | 264 | 266 | 267 | 268 | 269 | 270 | 271>;
+        constraints?: {
+            $typeName: 'enderdash.protocol.GrantConstraints';
+            $unknown?: Array<{
+                no: number;
+                wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                data: {
+                    [key: string]: number;
+                };
+            }>;
+            expiresAt?: {
+                $typeName: 'google.protobuf.Timestamp';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                seconds: string;
+                nanos: number;
+            };
+            maxBytes?: string;
+            maxRows?: number;
+        };
+        scope: {
+            value: {
+                $typeName: 'enderdash.protocol.AnyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+            };
+            case: 'any';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FileScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                paths: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+            };
+            case: 'file';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.CommandScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                commandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                executableMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                cwd: Array<{
+                    $typeName: 'enderdash.protocol.PathSelector';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    path: string;
+                    mode: 0 | 1 | 2 | 3;
+                }>;
+                shellMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowRawTerminal: boolean;
+                allowInteractive: boolean;
+                allowReconnect: boolean;
+            };
+            case: 'command';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EventScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                categories: Array<0 | 1 | 2 | 3 | 4 | 5>;
+                types: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21>;
+                includePlayerIdentity: boolean;
+                includeMessageText: boolean;
+                includeCommandText: boolean;
+                includeCoordinates: boolean;
+                includeDetails: boolean;
+            };
+            case: 'event';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServerInfoScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                fields: Array<0 | 74 | 75 | 76 | 77 | 78 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 22 | 23 | 24 | 25 | 26 | 27 | 28 | 29 | 30 | 31 | 32 | 33 | 34 | 35 | 36 | 37 | 38 | 39 | 40 | 41 | 42 | 43 | 44 | 45 | 46 | 47 | 48 | 49 | 50 | 51 | 52 | 53 | 54 | 55 | 56 | 57 | 66 | 67 | 68 | 69 | 70 | 71 | 72>;
+            };
+            case: 'serverInfo';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DatabaseScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                schemas: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                objectNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'database';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ProcessScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pids: Array<string>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedSignals: Array<0 | 1 | 2>;
+            };
+            case: 'process';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ServiceScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'service';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.DockerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'docker';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.UserScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'user';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'player';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PlayerAdminScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                fields: Array<0 | 1 | 2 | 3>;
+            };
+            case: 'playerAdmin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AutomationScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowShellActions: boolean;
+                allowWebRequestActions: boolean;
+                allowGameCommandActions: boolean;
+            };
+            case: 'automation';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PluginScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                pluginIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                providerProjectIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'plugin';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.AnalyticsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                sourceDomains: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                dimensions: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowPii: boolean;
+                maxRange?: {
+                    $typeName: 'google.protobuf.Duration';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    seconds: string;
+                    nanos: number;
+                };
+                maxRows?: number;
+            };
+            case: 'analytics';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.LuckPermsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                holderTypes: Array<0 | 1 | 2>;
+                holderIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                groupNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                trackNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                nodeMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'luckperms';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.VaultScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'vault';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.EssentialsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                uuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                includeHomes: boolean;
+                includeJails: boolean;
+                includeWarps: boolean;
+            };
+            case: 'essentials';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.ChunkyScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                shapes: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                patterns: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'chunky';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.FactionsScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                playerUuids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                playerNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                factionTags: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                worlds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'factions';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.KubernetesScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                namespaces: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceKinds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                resourceNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+            };
+            case: 'kubernetes';
+        } | {
+            value: {
+                $typeName: 'enderdash.protocol.PodmanScope';
+                $unknown?: Array<{
+                    no: number;
+                    wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                    data: {
+                        [key: string]: number;
+                    };
+                }>;
+                ids: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                names: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7>;
+                execCommandMatchers: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podIds: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                podNames: Array<{
+                    $typeName: 'enderdash.protocol.StringMatcher';
+                    $unknown?: Array<{
+                        no: number;
+                        wireType: 0 | 1 | 2 | 3 | 4 | 5;
+                        data: {
+                            [key: string]: number;
+                        };
+                    }>;
+                    matchType: 0 | 1 | 2 | 3 | 4;
+                    pattern: string;
+                    caseSensitive: boolean;
+                }>;
+                allowedPodActions: Array<0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8>;
+            };
+            case: 'podman';
+        } | {
+            case?: null;
+            value?: null;
+        };
+    };
+    id: string;
+    createdAt: string;
+    organizationId: string;
+    status: string;
+    memberId: string;
+    serverId: null | string;
+    reason: null | string;
+    requestedByMemberId: string;
+    approvedByMemberId: null | string;
+    createdGrantId: null | string;
+    resolvedAt: null | string;
+};
+
+export type ServersCreateServerResult = {
+    agentKey: string;
+    server: {
+        agentKeyPrefix: string;
+        connectionMetadata: null | {
+            capabilities: Array<number>;
+            role: null | number;
+            gameId?: null | string;
+            integrationId: null | string;
+            osName?: null | string;
+        };
+        createdAt: string;
+        frozen: boolean;
+        id: string;
+        isOnline: boolean;
+        lastSeenAt: null | string;
+        gameVersion: null | string;
+        name: string;
+        organizationId: string;
+        serverType: null | string;
+        updatedAt: string;
+    };
+};
+
+export type ServersDeleteConsoleCommandBookmarkResult = {
+    success: boolean;
+};
+
+export type ServersDeleteServerResult = {
+    success: boolean;
+};
+
+export type ServersExecuteConsoleCommandResult = {
+    command: string;
+    commandResult: null | 0 | 1 | 2;
+    error: null | string;
+    requestId?: string;
+    serverId: string;
+    success?: false | true;
+};
+
+export type ServersGetLuckPermsSnapshotResult = {
+    requestId: string;
+    serverId: string;
+    success: boolean;
+    error: null | string;
+    result: null | {
+        found: boolean;
+        user?: {
+            permissions: Array<{
+                permission: string;
+                value: boolean;
+            }>;
+            uuid: string;
+            nodes: Array<{
+                value: boolean;
+                key: string;
+                type: number;
+                contexts: Array<{
+                    key: string;
+                    value: string;
+                }>;
+                expiry?: number;
+            }>;
+            primary_group: string;
+            groups: Array<{
+                name: string;
+                nodes: Array<{
+                    value: boolean;
+                    key: string;
+                    type: number;
+                    contexts: Array<{
+                        key: string;
+                        value: string;
+                    }>;
+                    expiry?: number;
+                }>;
+                display_name?: string;
+                weight?: number;
+            }>;
+            meta: Array<{
+                key: string;
+                values: Array<string>;
+            }>;
+            prefixes: Array<{
+                priority: number;
+                value: string;
+            }>;
+            suffixes: Array<{
+                priority: number;
+                value: string;
+            }>;
+            username?: string;
+            prefix?: string;
+            suffix?: string;
+            weight?: number;
+        };
+    };
+};
+
+export type ServersGetServerForOrganizationResult = null | {
+    frozen: boolean;
+    agentKeyPrefix: string;
+    connectionMetadata: null | {
+        capabilities: Array<number>;
+        role: null | number;
+        gameId?: null | string;
+        integrationId: null | string;
+        osName?: null | string;
+    };
+    createdAt: string;
+    id: string;
+    isOnline: boolean;
+    lastSeenAt: null | string;
+    gameVersion: null | string;
+    name: string;
+    organizationId: string;
+    serverType: null | string;
+    updatedAt: string;
+    serverId: null | string;
+};
+
+export type ServersGetServerRouteAccessResult = {
+    accessDenied: boolean;
+    errorKind: null;
+    errorMessage: null;
+    exists: boolean;
+    serverId: null;
+    serverName: null;
+    organizationId: null | string;
+} | {
+    serverId: string;
+    accessDenied: boolean;
+    errorKind: null;
+    errorMessage: null;
+    exists: boolean;
+    serverName: null | string;
+    organizationId: null | string;
+} | {
+    accessDenied: boolean;
+    errorKind: null | string;
+    errorMessage: null | string;
+    exists: boolean;
+    serverId: string;
+    serverName: string;
+    organizationId: null | string;
+};
+
+export type ServersGetSharedNetworkWorkspaceResult1Layout1GridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1GridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedNetworkWorkspaceResult1Layout1FloatingGroupsItemGridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1FloatingGroupsItemGridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedNetworkWorkspaceResult1Layout1PopoutGroupsItemGridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1PopoutGroupsItemGridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedNetworkWorkspaceResult = null | {
+    version: 3;
+    layout: null | {
+        grid: {
+            root: {
+                type: 'leaf' | 'branch';
+                data: {
+                    views: Array<string>;
+                    activeView?: string;
+                    id: string;
+                    tabGroups?: Array<{
+                        id: string;
+                        label?: string;
+                        color?: string;
+                        collapsed: boolean;
+                        panelIds: Array<string>;
+                        componentParams?: {
+                            [key: string]: unknown;
+                        };
+                    }>;
+                    locked?: false | true | 'no-drop-target';
+                    hideHeader?: false | true;
+                    headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                    skipSetActive?: false | true;
+                    constraints?: {
+                        minimumWidth?: number;
+                        maximumWidth?: number;
+                        minimumHeight?: number;
+                        maximumHeight?: number;
+                    };
+                    initialWidth?: number;
+                    initialHeight?: number;
+                } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1GridRoot>;
+                size?: number;
+                visible?: false | true;
+            };
+            height: number;
+            width: number;
+            orientation: 'HORIZONTAL' | 'VERTICAL';
+        };
+        panels: {
+            [key: string]: {
+                id: string;
+                contentComponent?: string;
+                tabComponent?: string;
+                title?: string;
+                renderer?: 'always' | 'onlyWhenVisible';
+                params?: {
+                    [key: string]: unknown;
+                };
+                minimumWidth?: number;
+                minimumHeight?: number;
+                maximumWidth?: number;
+                maximumHeight?: number;
+                pinned?: false | true;
+            };
+        };
+        activeGroup?: string;
+        floatingGroups?: Array<{
+            data?: {
+                views: Array<string>;
+                activeView?: string;
+                id: string;
+                tabGroups?: Array<{
+                    id: string;
+                    label?: string;
+                    color?: string;
+                    collapsed: boolean;
+                    panelIds: Array<string>;
+                    componentParams?: {
+                        [key: string]: unknown;
+                    };
+                }>;
+                locked?: false | true | 'no-drop-target';
+                hideHeader?: false | true;
+                headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                skipSetActive?: false | true;
+                constraints?: {
+                    minimumWidth?: number;
+                    maximumWidth?: number;
+                    minimumHeight?: number;
+                    maximumHeight?: number;
+                };
+                initialWidth?: number;
+                initialHeight?: number;
+            };
+            grid?: {
+                root: {
+                    type: 'leaf' | 'branch';
+                    data: {
+                        views: Array<string>;
+                        activeView?: string;
+                        id: string;
+                        tabGroups?: Array<{
+                            id: string;
+                            label?: string;
+                            color?: string;
+                            collapsed: boolean;
+                            panelIds: Array<string>;
+                            componentParams?: {
+                                [key: string]: unknown;
+                            };
+                        }>;
+                        locked?: false | true | 'no-drop-target';
+                        hideHeader?: false | true;
+                        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                        skipSetActive?: false | true;
+                        constraints?: {
+                            minimumWidth?: number;
+                            maximumWidth?: number;
+                            minimumHeight?: number;
+                            maximumHeight?: number;
+                        };
+                        initialWidth?: number;
+                        initialHeight?: number;
+                    } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1FloatingGroupsItemGridRoot>;
+                    size?: number;
+                    visible?: false | true;
+                };
+                width: number;
+                height: number;
+                orientation: 'HORIZONTAL' | 'VERTICAL';
+                maximizedNode?: {
+                    location: Array<number>;
+                };
+            };
+            position: {
+                width: number;
+                height: number;
+                top: number;
+                left: number;
+            } | {
+                width: number;
+                height: number;
+                top: number;
+                right: number;
+            } | {
+                width: number;
+                height: number;
+                bottom: number;
+                left: number;
+            } | {
+                width: number;
+                height: number;
+                bottom: number;
+                right: number;
+            };
+        }>;
+        popoutGroups?: Array<{
+            data?: {
+                views: Array<string>;
+                activeView?: string;
+                id: string;
+                tabGroups?: Array<{
+                    id: string;
+                    label?: string;
+                    color?: string;
+                    collapsed: boolean;
+                    panelIds: Array<string>;
+                    componentParams?: {
+                        [key: string]: unknown;
+                    };
+                }>;
+                locked?: false | true | 'no-drop-target';
+                hideHeader?: false | true;
+                headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                skipSetActive?: false | true;
+                constraints?: {
+                    minimumWidth?: number;
+                    maximumWidth?: number;
+                    minimumHeight?: number;
+                    maximumHeight?: number;
+                };
+                initialWidth?: number;
+                initialHeight?: number;
+            };
+            grid?: {
+                root: {
+                    type: 'leaf' | 'branch';
+                    data: {
+                        views: Array<string>;
+                        activeView?: string;
+                        id: string;
+                        tabGroups?: Array<{
+                            id: string;
+                            label?: string;
+                            color?: string;
+                            collapsed: boolean;
+                            panelIds: Array<string>;
+                            componentParams?: {
+                                [key: string]: unknown;
+                            };
+                        }>;
+                        locked?: false | true | 'no-drop-target';
+                        hideHeader?: false | true;
+                        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                        skipSetActive?: false | true;
+                        constraints?: {
+                            minimumWidth?: number;
+                            maximumWidth?: number;
+                            minimumHeight?: number;
+                            maximumHeight?: number;
+                        };
+                        initialWidth?: number;
+                        initialHeight?: number;
+                    } | Array<ServersGetSharedNetworkWorkspaceResult1Layout1PopoutGroupsItemGridRoot>;
+                    size?: number;
+                    visible?: false | true;
+                };
+                width: number;
+                height: number;
+                orientation: 'HORIZONTAL' | 'VERTICAL';
+                maximizedNode?: {
+                    location: Array<number>;
+                };
+            };
+            url?: string;
+            gridReferenceGroup?: string;
+            position: null | {
+                left: number;
+                top: number;
+                height: number;
+                width: number;
+            };
+        }>;
+        edgeGroups?: {
+            top?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            bottom?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            left?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            right?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+        };
+    };
+    tiles: {
+        [key: string]: {
+            kind: 'server';
+            serverId: string;
+            panelType: 'verification' | 'permissions' | 'audience' | 'info' | 'database' | 'plugins' | 'events' | 'docker' | 'essentials' | 'chunky' | 'factions' | 'kubernetes' | 'podman' | 'console' | 'automations' | 'terminal' | 'files' | 'processes' | 'docker-containers' | 'docker-images' | 'docker-volumes' | 'docker-networks' | 'docker-compose' | 'docker-swarm' | 'docker-swarm-services' | 'docker-swarm-nodes' | 'docker-swarm-tasks' | 'docker-events' | 'podman-containers' | 'podman-pods' | 'podman-images' | 'podman-volumes' | 'podman-networks' | 'podman-events' | 'kubernetes-nodes' | 'kubernetes-workloads' | 'kubernetes-pods' | 'kubernetes-deployments' | 'kubernetes-daemon-sets' | 'kubernetes-stateful-sets' | 'kubernetes-replica-sets' | 'kubernetes-jobs' | 'kubernetes-cron-jobs' | 'kubernetes-config-maps' | 'kubernetes-secrets' | 'kubernetes-horizontal-pod-autoscalers' | 'kubernetes-services' | 'services' | 'kubernetes-ingresses' | 'kubernetes-network-policies' | 'kubernetes-persistent-volume-claims' | 'kubernetes-persistent-volumes' | 'kubernetes-storage-classes' | 'kubernetes-service-accounts' | 'kubernetes-cluster-roles' | 'kubernetes-roles' | 'kubernetes-cluster-role-bindings' | 'kubernetes-role-bindings' | 'kubernetes-namespaces' | 'kubernetes-events' | 'kubernetes-crds' | 'kubernetes-custom-resource' | 'kubernetes-yaml' | 'users' | 'players' | 'statistics' | 'statistics-now' | 'statistics-live-tps' | 'statistics-live-cpu' | 'statistics-live-jvm-memory' | 'statistics-live-disk' | 'statistics-live-load' | 'statistics-live-players' | 'statistics-live-network' | 'statistics-trends' | 'statistics-cpu-trend' | 'statistics-memory-trend' | 'statistics-tps-trend' | 'statistics-players-trend' | 'statistics-disk-trend' | 'statistics-disk-io-trend' | 'statistics-network-trend' | 'statistics-load-trend' | 'statistics-chunks-trend' | 'statistics-entities-trend' | 'statistics-player-map' | 'statistics-folia' | 'statistics-folia-region-count' | 'statistics-folia-tps' | 'statistics-folia-utilisation' | 'info-summary' | 'info-tps' | 'info-jvm-memory' | 'info-players' | 'info-uptime' | 'info-process-count' | 'server-details' | 'environment' | 'worlds' | 'host-metrics' | 'file-stores' | 'network-interfaces' | 'disk-devices' | 'top-processes' | 'runtime-details' | 'jvm-diagnostics';
+        } | {
+            kind: 'network';
+            panelType: 'overview' | 'all-players';
+        };
+    };
+    organizationId: string;
+};
+
+export type ServersGetSharedServerWorkspaceResult1Layout1GridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedServerWorkspaceResult1Layout1GridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedServerWorkspaceResult1Layout1FloatingGroupsItemGridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedServerWorkspaceResult1Layout1FloatingGroupsItemGridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedServerWorkspaceResult1Layout1PopoutGroupsItemGridRoot = {
+    type: 'leaf' | 'branch';
+    data: {
+        views: Array<string>;
+        activeView?: string;
+        id: string;
+        tabGroups?: Array<{
+            id: string;
+            label?: string;
+            color?: string;
+            collapsed: boolean;
+            panelIds: Array<string>;
+            componentParams?: {
+                [key: string]: unknown;
+            };
+        }>;
+        locked?: false | true | 'no-drop-target';
+        hideHeader?: false | true;
+        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+        skipSetActive?: false | true;
+        constraints?: {
+            minimumWidth?: number;
+            maximumWidth?: number;
+            minimumHeight?: number;
+            maximumHeight?: number;
+        };
+        initialWidth?: number;
+        initialHeight?: number;
+    } | Array<ServersGetSharedServerWorkspaceResult1Layout1PopoutGroupsItemGridRoot>;
+    size?: number;
+    visible?: false | true;
+};
+
+export type ServersGetSharedServerWorkspaceResult = null | {
+    version: 3;
+    layout: null | {
+        grid: {
+            root: {
+                type: 'leaf' | 'branch';
+                data: {
+                    views: Array<string>;
+                    activeView?: string;
+                    id: string;
+                    tabGroups?: Array<{
+                        id: string;
+                        label?: string;
+                        color?: string;
+                        collapsed: boolean;
+                        panelIds: Array<string>;
+                        componentParams?: {
+                            [key: string]: unknown;
+                        };
+                    }>;
+                    locked?: false | true | 'no-drop-target';
+                    hideHeader?: false | true;
+                    headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                    skipSetActive?: false | true;
+                    constraints?: {
+                        minimumWidth?: number;
+                        maximumWidth?: number;
+                        minimumHeight?: number;
+                        maximumHeight?: number;
+                    };
+                    initialWidth?: number;
+                    initialHeight?: number;
+                } | Array<ServersGetSharedServerWorkspaceResult1Layout1GridRoot>;
+                size?: number;
+                visible?: false | true;
+            };
+            height: number;
+            width: number;
+            orientation: 'HORIZONTAL' | 'VERTICAL';
+        };
+        panels: {
+            [key: string]: {
+                id: string;
+                contentComponent?: string;
+                tabComponent?: string;
+                title?: string;
+                renderer?: 'always' | 'onlyWhenVisible';
+                params?: {
+                    [key: string]: unknown;
+                };
+                minimumWidth?: number;
+                minimumHeight?: number;
+                maximumWidth?: number;
+                maximumHeight?: number;
+                pinned?: false | true;
+            };
+        };
+        activeGroup?: string;
+        floatingGroups?: Array<{
+            data?: {
+                views: Array<string>;
+                activeView?: string;
+                id: string;
+                tabGroups?: Array<{
+                    id: string;
+                    label?: string;
+                    color?: string;
+                    collapsed: boolean;
+                    panelIds: Array<string>;
+                    componentParams?: {
+                        [key: string]: unknown;
+                    };
+                }>;
+                locked?: false | true | 'no-drop-target';
+                hideHeader?: false | true;
+                headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                skipSetActive?: false | true;
+                constraints?: {
+                    minimumWidth?: number;
+                    maximumWidth?: number;
+                    minimumHeight?: number;
+                    maximumHeight?: number;
+                };
+                initialWidth?: number;
+                initialHeight?: number;
+            };
+            grid?: {
+                root: {
+                    type: 'leaf' | 'branch';
+                    data: {
+                        views: Array<string>;
+                        activeView?: string;
+                        id: string;
+                        tabGroups?: Array<{
+                            id: string;
+                            label?: string;
+                            color?: string;
+                            collapsed: boolean;
+                            panelIds: Array<string>;
+                            componentParams?: {
+                                [key: string]: unknown;
+                            };
+                        }>;
+                        locked?: false | true | 'no-drop-target';
+                        hideHeader?: false | true;
+                        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                        skipSetActive?: false | true;
+                        constraints?: {
+                            minimumWidth?: number;
+                            maximumWidth?: number;
+                            minimumHeight?: number;
+                            maximumHeight?: number;
+                        };
+                        initialWidth?: number;
+                        initialHeight?: number;
+                    } | Array<ServersGetSharedServerWorkspaceResult1Layout1FloatingGroupsItemGridRoot>;
+                    size?: number;
+                    visible?: false | true;
+                };
+                width: number;
+                height: number;
+                orientation: 'HORIZONTAL' | 'VERTICAL';
+                maximizedNode?: {
+                    location: Array<number>;
+                };
+            };
+            position: {
+                width: number;
+                height: number;
+                top: number;
+                left: number;
+            } | {
+                width: number;
+                height: number;
+                top: number;
+                right: number;
+            } | {
+                width: number;
+                height: number;
+                bottom: number;
+                left: number;
+            } | {
+                width: number;
+                height: number;
+                bottom: number;
+                right: number;
+            };
+        }>;
+        popoutGroups?: Array<{
+            data?: {
+                views: Array<string>;
+                activeView?: string;
+                id: string;
+                tabGroups?: Array<{
+                    id: string;
+                    label?: string;
+                    color?: string;
+                    collapsed: boolean;
+                    panelIds: Array<string>;
+                    componentParams?: {
+                        [key: string]: unknown;
+                    };
+                }>;
+                locked?: false | true | 'no-drop-target';
+                hideHeader?: false | true;
+                headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                skipSetActive?: false | true;
+                constraints?: {
+                    minimumWidth?: number;
+                    maximumWidth?: number;
+                    minimumHeight?: number;
+                    maximumHeight?: number;
+                };
+                initialWidth?: number;
+                initialHeight?: number;
+            };
+            grid?: {
+                root: {
+                    type: 'leaf' | 'branch';
+                    data: {
+                        views: Array<string>;
+                        activeView?: string;
+                        id: string;
+                        tabGroups?: Array<{
+                            id: string;
+                            label?: string;
+                            color?: string;
+                            collapsed: boolean;
+                            panelIds: Array<string>;
+                            componentParams?: {
+                                [key: string]: unknown;
+                            };
+                        }>;
+                        locked?: false | true | 'no-drop-target';
+                        hideHeader?: false | true;
+                        headerPosition?: 'left' | 'right' | 'top' | 'bottom';
+                        skipSetActive?: false | true;
+                        constraints?: {
+                            minimumWidth?: number;
+                            maximumWidth?: number;
+                            minimumHeight?: number;
+                            maximumHeight?: number;
+                        };
+                        initialWidth?: number;
+                        initialHeight?: number;
+                    } | Array<ServersGetSharedServerWorkspaceResult1Layout1PopoutGroupsItemGridRoot>;
+                    size?: number;
+                    visible?: false | true;
+                };
+                width: number;
+                height: number;
+                orientation: 'HORIZONTAL' | 'VERTICAL';
+                maximizedNode?: {
+                    location: Array<number>;
+                };
+            };
+            url?: string;
+            gridReferenceGroup?: string;
+            position: null | {
+                left: number;
+                top: number;
+                height: number;
+                width: number;
+            };
+        }>;
+        edgeGroups?: {
+            top?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            bottom?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            left?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+            right?: {
+                size: number;
+                visible: boolean;
+                collapsed?: false | true;
+                group?: unknown;
+                autoHide?: false | true;
+                autoReveal?: false | true;
+                minimumSize?: number;
+                maximumSize?: number;
+                collapsedSize?: number;
+            };
+        };
+    };
+    tiles: {
+        [key: string]: {
+            panelType: 'verification' | 'permissions' | 'audience' | 'info' | 'database' | 'plugins' | 'events' | 'docker' | 'essentials' | 'chunky' | 'factions' | 'kubernetes' | 'podman' | 'console' | 'automations' | 'terminal' | 'files' | 'processes' | 'docker-containers' | 'docker-images' | 'docker-volumes' | 'docker-networks' | 'docker-compose' | 'docker-swarm' | 'docker-swarm-services' | 'docker-swarm-nodes' | 'docker-swarm-tasks' | 'docker-events' | 'podman-containers' | 'podman-pods' | 'podman-images' | 'podman-volumes' | 'podman-networks' | 'podman-events' | 'kubernetes-nodes' | 'kubernetes-workloads' | 'kubernetes-pods' | 'kubernetes-deployments' | 'kubernetes-daemon-sets' | 'kubernetes-stateful-sets' | 'kubernetes-replica-sets' | 'kubernetes-jobs' | 'kubernetes-cron-jobs' | 'kubernetes-config-maps' | 'kubernetes-secrets' | 'kubernetes-horizontal-pod-autoscalers' | 'kubernetes-services' | 'services' | 'kubernetes-ingresses' | 'kubernetes-network-policies' | 'kubernetes-persistent-volume-claims' | 'kubernetes-persistent-volumes' | 'kubernetes-storage-classes' | 'kubernetes-service-accounts' | 'kubernetes-cluster-roles' | 'kubernetes-roles' | 'kubernetes-cluster-role-bindings' | 'kubernetes-role-bindings' | 'kubernetes-namespaces' | 'kubernetes-events' | 'kubernetes-crds' | 'kubernetes-custom-resource' | 'kubernetes-yaml' | 'users' | 'players' | 'statistics' | 'statistics-now' | 'statistics-live-tps' | 'statistics-live-cpu' | 'statistics-live-jvm-memory' | 'statistics-live-disk' | 'statistics-live-load' | 'statistics-live-players' | 'statistics-live-network' | 'statistics-trends' | 'statistics-cpu-trend' | 'statistics-memory-trend' | 'statistics-tps-trend' | 'statistics-players-trend' | 'statistics-disk-trend' | 'statistics-disk-io-trend' | 'statistics-network-trend' | 'statistics-load-trend' | 'statistics-chunks-trend' | 'statistics-entities-trend' | 'statistics-player-map' | 'statistics-folia' | 'statistics-folia-region-count' | 'statistics-folia-tps' | 'statistics-folia-utilisation' | 'info-summary' | 'info-tps' | 'info-jvm-memory' | 'info-players' | 'info-uptime' | 'info-process-count' | 'server-details' | 'environment' | 'worlds' | 'host-metrics' | 'file-stores' | 'network-interfaces' | 'disk-devices' | 'top-processes' | 'runtime-details' | 'jvm-diagnostics';
+            panelState?: {
+                console?: {
+                    loggerNameMode?: 'full' | 'shortened' | 'reduced';
+                    wrapLines?: false | true;
+                };
+            };
+        };
+    };
+    organizationId: null | string;
+    serverId: null | string;
+};
+
+export type ServersListConsoleCommandBookmarksResult = Array<{
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    description: null | string;
+    createdByMemberId: null | string;
+    position: number;
+    command: string;
+    serverId?: string;
+}>;
+
+export type ServersListNetworkServersResult = Array<{
+    frozen: boolean;
+    agentKeyPrefix: string;
+    connectionMetadata: null | {
+        capabilities: Array<number>;
+        role: null | number;
+        gameId?: null | string;
+        integrationId: null | string;
+        osName?: null | string;
+    };
+    createdAt: string;
+    id: string;
+    isOnline: boolean;
+    lastSeenAt: null | string;
+    gameVersion: null | string;
+    name: string;
+    organizationId: string;
+    serverType: null | string;
+    updatedAt: string;
+}>;
+
+export type ServersListServersResult = Array<{
+    frozen: boolean;
+    agentKeyPrefix: string;
+    connectionMetadata: null | {
+        capabilities: Array<number>;
+        role: null | number;
+        gameId?: null | string;
+        integrationId: null | string;
+        osName?: null | string;
+    };
+    createdAt: string;
+    id: string;
+    isOnline: boolean;
+    lastSeenAt: null | string;
+    gameVersion: null | string;
+    name: string;
+    organizationId: string;
+    serverType: null | string;
+    updatedAt: string;
+}>;
+
+export type ServersRecordServerVisitResult = {
+    success: boolean;
+};
+
+export type ServersRegenerateAgentKeyResult = {
+    agentKey: string;
+};
+
+export type ServersReorderConsoleCommandBookmarksResult = Array<{
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    description: null | string;
+    createdByMemberId: null | string;
+    position: number;
+    command: string;
+}>;
+
+export type ServersResolveLuckPermsUsernameResult = {
+    requestId: string;
+    serverId: string;
+    success: boolean;
+    error: null | string;
+    lookup: null | {
+        found: boolean;
+        groups: Array<string>;
+        username?: string;
+        uuid?: string;
+        primary_group?: string;
+    };
+};
+
+export type ServersSaveSharedNetworkWorkspaceResult = {
+    saved: boolean;
+};
+
+export type ServersSaveSharedServerWorkspaceResult = {
+    saved: boolean;
+};
+
+export type ServersUpdateConsoleCommandBookmarkResult = {
+    id: string;
+    name: string;
+    createdAt: string;
+    updatedAt: string;
+    organizationId: string;
+    description: null | string;
+    createdByMemberId: null | string;
+    position: number;
+    command: string;
+};
+
+export type ServersUpdateServerResult = {
+    agentKeyPrefix: string;
+    connectionMetadata: null | {
+        capabilities: Array<number>;
+        role: null | number;
+        gameId?: null | string;
+        integrationId: null | string;
+        osName?: null | string;
+    };
+    createdAt: string;
+    frozen: boolean;
+    id: string;
+    isOnline: boolean;
+    lastSeenAt: null | string;
+    gameVersion: null | string;
+    name: string;
+    organizationId: string;
+    serverType: null | string;
+    updatedAt: string;
+};
+
 export type PwaStateData = {
     body?: never;
     path?: never;
@@ -146,8 +7220,10 @@ export type PwaStateResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: PwaStateResult;
 };
+
+export type PwaStateResponse = PwaStateResponses[keyof PwaStateResponses];
 
 export type PwaSyncPushData = {
     body: {
@@ -199,8 +7275,10 @@ export type PwaSyncPushResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: PwaSyncPushResult;
 };
+
+export type PwaSyncPushResponse = PwaSyncPushResponses[keyof PwaSyncPushResponses];
 
 export type PwaSubscribePushData = {
     body: {
@@ -253,8 +7331,10 @@ export type PwaSubscribePushResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: PwaSubscribePushResult;
 };
+
+export type PwaSubscribePushResponse = PwaSubscribePushResponses[keyof PwaSubscribePushResponses];
 
 export type AdminCreateOAuthProviderClientData = {
     body: {
@@ -312,8 +7392,10 @@ export type AdminCreateOAuthProviderClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AdminCreateOAuthProviderClientResult;
 };
+
+export type AdminCreateOAuthProviderClientResponse = AdminCreateOAuthProviderClientResponses[keyof AdminCreateOAuthProviderClientResponses];
 
 export type AdminDeleteOAuthProviderClientData = {
     body: {
@@ -357,8 +7439,10 @@ export type AdminDeleteOAuthProviderClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AdminDeleteOAuthProviderClientResult;
 };
+
+export type AdminDeleteOAuthProviderClientResponse = AdminDeleteOAuthProviderClientResponses[keyof AdminDeleteOAuthProviderClientResponses];
 
 export type AdminListOAuthProviderClientsData = {
     body?: never;
@@ -400,8 +7484,10 @@ export type AdminListOAuthProviderClientsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AdminListOAuthProviderClientsResult;
 };
+
+export type AdminListOAuthProviderClientsResponse = AdminListOAuthProviderClientsResponses[keyof AdminListOAuthProviderClientsResponses];
 
 export type AdminRotateOAuthProviderClientSecretData = {
     body: {
@@ -445,8 +7531,10 @@ export type AdminRotateOAuthProviderClientSecretResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AdminRotateOAuthProviderClientSecretResult;
 };
+
+export type AdminRotateOAuthProviderClientSecretResponse = AdminRotateOAuthProviderClientSecretResponses[keyof AdminRotateOAuthProviderClientSecretResponses];
 
 export type AdminUpdateOAuthProviderClientData = {
     body: {
@@ -498,8 +7586,10 @@ export type AdminUpdateOAuthProviderClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AdminUpdateOAuthProviderClientResult;
 };
+
+export type AdminUpdateOAuthProviderClientResponse = AdminUpdateOAuthProviderClientResponses[keyof AdminUpdateOAuthProviderClientResponses];
 
 export type AlertsCountActiveInstancesData = {
     body?: never;
@@ -544,8 +7634,10 @@ export type AlertsCountActiveInstancesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsCountActiveInstancesResult;
 };
+
+export type AlertsCountActiveInstancesResponse = AlertsCountActiveInstancesResponses[keyof AlertsCountActiveInstancesResponses];
 
 export type AlertsCreateContactPointData = {
     body: {
@@ -595,8 +7687,10 @@ export type AlertsCreateContactPointResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsCreateContactPointResult;
 };
+
+export type AlertsCreateContactPointResponse = AlertsCreateContactPointResponses[keyof AlertsCreateContactPointResponses];
 
 export type AlertsCreateRoutingPolicyData = {
     body: {
@@ -651,8 +7745,10 @@ export type AlertsCreateRoutingPolicyResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsCreateRoutingPolicyResult;
 };
+
+export type AlertsCreateRoutingPolicyResponse = AlertsCreateRoutingPolicyResponses[keyof AlertsCreateRoutingPolicyResponses];
 
 export type AlertsDeleteContactPointData = {
     body: {
@@ -699,8 +7795,10 @@ export type AlertsDeleteContactPointResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsDeleteContactPointResult;
 };
+
+export type AlertsDeleteContactPointResponse = AlertsDeleteContactPointResponses[keyof AlertsDeleteContactPointResponses];
 
 export type AlertsDeleteRoutingPolicyData = {
     body: {
@@ -747,8 +7845,10 @@ export type AlertsDeleteRoutingPolicyResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsDeleteRoutingPolicyResult;
 };
+
+export type AlertsDeleteRoutingPolicyResponse = AlertsDeleteRoutingPolicyResponses[keyof AlertsDeleteRoutingPolicyResponses];
 
 export type AlertsGetBuiltInRulesData = {
     body?: never;
@@ -793,8 +7893,10 @@ export type AlertsGetBuiltInRulesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsGetBuiltInRulesResult;
 };
+
+export type AlertsGetBuiltInRulesResponse = AlertsGetBuiltInRulesResponses[keyof AlertsGetBuiltInRulesResponses];
 
 export type AlertsListContactPointsData = {
     body?: never;
@@ -839,8 +7941,10 @@ export type AlertsListContactPointsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsListContactPointsResult;
 };
+
+export type AlertsListContactPointsResponse = AlertsListContactPointsResponses[keyof AlertsListContactPointsResponses];
 
 export type AlertsListDeliveriesData = {
     body?: never;
@@ -886,8 +7990,10 @@ export type AlertsListDeliveriesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsListDeliveriesResult;
 };
+
+export type AlertsListDeliveriesResponse = AlertsListDeliveriesResponses[keyof AlertsListDeliveriesResponses];
 
 export type AlertsListInstancesData = {
     body?: never;
@@ -932,8 +8038,10 @@ export type AlertsListInstancesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsListInstancesResult;
 };
+
+export type AlertsListInstancesResponse = AlertsListInstancesResponses[keyof AlertsListInstancesResponses];
 
 export type AlertsListRoutingPoliciesData = {
     body?: never;
@@ -978,8 +8086,10 @@ export type AlertsListRoutingPoliciesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsListRoutingPoliciesResult;
 };
+
+export type AlertsListRoutingPoliciesResponse = AlertsListRoutingPoliciesResponses[keyof AlertsListRoutingPoliciesResponses];
 
 export type AlertsUpdateBuiltInRulesData = {
     body: {
@@ -1029,8 +8139,10 @@ export type AlertsUpdateBuiltInRulesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsUpdateBuiltInRulesResult;
 };
+
+export type AlertsUpdateBuiltInRulesResponse = AlertsUpdateBuiltInRulesResponses[keyof AlertsUpdateBuiltInRulesResponses];
 
 export type AlertsUpdateContactPointData = {
     body: {
@@ -1087,8 +8199,10 @@ export type AlertsUpdateContactPointResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsUpdateContactPointResult;
 };
+
+export type AlertsUpdateContactPointResponse = AlertsUpdateContactPointResponses[keyof AlertsUpdateContactPointResponses];
 
 export type AlertsUpdateRoutingPolicyData = {
     body: {
@@ -1150,8 +8264,10 @@ export type AlertsUpdateRoutingPolicyResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AlertsUpdateRoutingPolicyResult;
 };
+
+export type AlertsUpdateRoutingPolicyResponse = AlertsUpdateRoutingPolicyResponses[keyof AlertsUpdateRoutingPolicyResponses];
 
 export type ActivityAcknowledgeOrganizationActivityEventData = {
     body: {
@@ -1204,8 +8320,10 @@ export type ActivityAcknowledgeOrganizationActivityEventResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityAcknowledgeOrganizationActivityEventResult;
 };
+
+export type ActivityAcknowledgeOrganizationActivityEventResponse = ActivityAcknowledgeOrganizationActivityEventResponses[keyof ActivityAcknowledgeOrganizationActivityEventResponses];
 
 export type ActivityGetOrganizationActivityOverviewData = {
     body?: never;
@@ -1251,8 +8369,10 @@ export type ActivityGetOrganizationActivityOverviewResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityGetOrganizationActivityOverviewResult;
 };
+
+export type ActivityGetOrganizationActivityOverviewResponse = ActivityGetOrganizationActivityOverviewResponses[keyof ActivityGetOrganizationActivityOverviewResponses];
 
 export type ActivityListOrganizationActivityData = {
     body?: never;
@@ -1304,8 +8424,10 @@ export type ActivityListOrganizationActivityResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityListOrganizationActivityResult;
 };
+
+export type ActivityListOrganizationActivityResponse = ActivityListOrganizationActivityResponses[keyof ActivityListOrganizationActivityResponses];
 
 export type ActivityRecordDatabaseAuditData = {
     body: {
@@ -1366,8 +8488,10 @@ export type ActivityRecordDatabaseAuditResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityRecordDatabaseAuditResult;
 };
+
+export type ActivityRecordDatabaseAuditResponse = ActivityRecordDatabaseAuditResponses[keyof ActivityRecordDatabaseAuditResponses];
 
 export type ActivityRecordPlayerAdminAuditData = {
     body: {
@@ -1427,8 +8551,10 @@ export type ActivityRecordPlayerAdminAuditResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityRecordPlayerAdminAuditResult;
 };
+
+export type ActivityRecordPlayerAdminAuditResponse = ActivityRecordPlayerAdminAuditResponses[keyof ActivityRecordPlayerAdminAuditResponses];
 
 export type ActivityRecordServerRpcActivityData = {
     body: {
@@ -1486,8 +8612,10 @@ export type ActivityRecordServerRpcActivityResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ActivityRecordServerRpcActivityResult;
 };
+
+export type ActivityRecordServerRpcActivityResponse = ActivityRecordServerRpcActivityResponses[keyof ActivityRecordServerRpcActivityResponses];
 
 export type AuthCreateOrganizationLogoUploadUrlData = {
     body: {
@@ -1533,8 +8661,10 @@ export type AuthCreateOrganizationLogoUploadUrlResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AuthCreateOrganizationLogoUploadUrlResult;
 };
+
+export type AuthCreateOrganizationLogoUploadUrlResponse = AuthCreateOrganizationLogoUploadUrlResponses[keyof AuthCreateOrganizationLogoUploadUrlResponses];
 
 export type AuthCreateUserAvatarUploadUrlData = {
     body: {
@@ -1580,8 +8710,10 @@ export type AuthCreateUserAvatarUploadUrlResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AuthCreateUserAvatarUploadUrlResult;
 };
+
+export type AuthCreateUserAvatarUploadUrlResponse = AuthCreateUserAvatarUploadUrlResponses[keyof AuthCreateUserAvatarUploadUrlResponses];
 
 export type AuthDeleteUserAvatarData = {
     body: {
@@ -1625,8 +8757,10 @@ export type AuthDeleteUserAvatarResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: AuthDeleteUserAvatarResult;
 };
+
+export type AuthDeleteUserAvatarResponse = AuthDeleteUserAvatarResponses[keyof AuthDeleteUserAvatarResponses];
 
 export type ChatArchiveChannelData = {
     body: {
@@ -1685,8 +8819,10 @@ export type ChatArchiveChannelResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatArchiveChannelResult;
 };
+
+export type ChatArchiveChannelResponse = ChatArchiveChannelResponses[keyof ChatArchiveChannelResponses];
 
 export type ChatCreateChannelData = {
     body: {
@@ -1741,8 +8877,10 @@ export type ChatCreateChannelResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatCreateChannelResult;
 };
+
+export type ChatCreateChannelResponse = ChatCreateChannelResponses[keyof ChatCreateChannelResponses];
 
 export type ChatDeleteMessageData = {
     body: {
@@ -1801,8 +8939,10 @@ export type ChatDeleteMessageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatDeleteMessageResult;
 };
+
+export type ChatDeleteMessageResponse = ChatDeleteMessageResponses[keyof ChatDeleteMessageResponses];
 
 export type ChatEditMessageData = {
     body: {
@@ -1862,8 +9002,10 @@ export type ChatEditMessageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatEditMessageResult;
 };
+
+export type ChatEditMessageResponse = ChatEditMessageResponses[keyof ChatEditMessageResponses];
 
 export type ChatGetComposerOptionsData = {
     body?: never;
@@ -1921,8 +9063,10 @@ export type ChatGetComposerOptionsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatGetComposerOptionsResult;
 };
+
+export type ChatGetComposerOptionsResponse = ChatGetComposerOptionsResponses[keyof ChatGetComposerOptionsResponses];
 
 export type ChatGetThreadData = {
     body?: never;
@@ -1981,8 +9125,10 @@ export type ChatGetThreadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatGetThreadResult;
 };
+
+export type ChatGetThreadResponse = ChatGetThreadResponses[keyof ChatGetThreadResponses];
 
 export type ChatListChannelsData = {
     body?: never;
@@ -2033,8 +9179,10 @@ export type ChatListChannelsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatListChannelsResult;
 };
+
+export type ChatListChannelsResponse = ChatListChannelsResponses[keyof ChatListChannelsResponses];
 
 export type ChatListMentionsData = {
     body?: never;
@@ -2085,8 +9233,10 @@ export type ChatListMentionsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatListMentionsResult;
 };
+
+export type ChatListMentionsResponse = ChatListMentionsResponses[keyof ChatListMentionsResponses];
 
 export type ChatListMessagesData = {
     body?: never;
@@ -2144,8 +9294,10 @@ export type ChatListMessagesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatListMessagesResult;
 };
+
+export type ChatListMessagesResponse = ChatListMessagesResponses[keyof ChatListMessagesResponses];
 
 export type ChatMarkChannelReadData = {
     body: {
@@ -2204,8 +9356,10 @@ export type ChatMarkChannelReadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatMarkChannelReadResult;
 };
+
+export type ChatMarkChannelReadResponse = ChatMarkChannelReadResponses[keyof ChatMarkChannelReadResponses];
 
 export type ChatSendMessageData = {
     body: {
@@ -2273,8 +9427,10 @@ export type ChatSendMessageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatSendMessageResult;
 };
+
+export type ChatSendMessageResponse = ChatSendMessageResponses[keyof ChatSendMessageResponses];
 
 export type ChatUpdateChannelPreferenceData = {
     body: {
@@ -2334,8 +9490,10 @@ export type ChatUpdateChannelPreferenceResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ChatUpdateChannelPreferenceResult;
 };
+
+export type ChatUpdateChannelPreferenceResponse = ChatUpdateChannelPreferenceResponses[keyof ChatUpdateChannelPreferenceResponses];
 
 export type KnowledgeGetSettingsData = {
     body?: never;
@@ -2380,8 +9538,10 @@ export type KnowledgeGetSettingsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeGetSettingsResult;
 };
+
+export type KnowledgeGetSettingsResponse = KnowledgeGetSettingsResponses[keyof KnowledgeGetSettingsResponses];
 
 export type KnowledgeExportPagesData = {
     body?: never;
@@ -2432,8 +9592,10 @@ export type KnowledgeExportPagesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeExportPagesResult;
 };
+
+export type KnowledgeExportPagesResponse = KnowledgeExportPagesResponses[keyof KnowledgeExportPagesResponses];
 
 export type KnowledgeImportPagesData = {
     body: {
@@ -2505,8 +9667,10 @@ export type KnowledgeImportPagesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeImportPagesResult;
 };
+
+export type KnowledgeImportPagesResponse = KnowledgeImportPagesResponses[keyof KnowledgeImportPagesResponses];
 
 export type KnowledgeListFeedbackData = {
     body?: never;
@@ -2558,8 +9722,10 @@ export type KnowledgeListFeedbackResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeListFeedbackResult;
 };
+
+export type KnowledgeListFeedbackResponse = KnowledgeListFeedbackResponses[keyof KnowledgeListFeedbackResponses];
 
 export type KnowledgeResolveFeedbackData = {
     body: {
@@ -2612,8 +9778,10 @@ export type KnowledgeResolveFeedbackResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeResolveFeedbackResult;
 };
+
+export type KnowledgeResolveFeedbackResponse = KnowledgeResolveFeedbackResponses[keyof KnowledgeResolveFeedbackResponses];
 
 export type KnowledgeCheckLinksData = {
     body?: never;
@@ -2665,8 +9833,10 @@ export type KnowledgeCheckLinksResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeCheckLinksResult;
 };
+
+export type KnowledgeCheckLinksResponse = KnowledgeCheckLinksResponses[keyof KnowledgeCheckLinksResponses];
 
 export type KnowledgeUpdateMetadataData = {
     body: {
@@ -2732,8 +9902,10 @@ export type KnowledgeUpdateMetadataResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeUpdateMetadataResult;
 };
+
+export type KnowledgeUpdateMetadataResponse = KnowledgeUpdateMetadataResponses[keyof KnowledgeUpdateMetadataResponses];
 
 export type KnowledgeArchiveWidgetData = {
     body: {
@@ -2780,8 +9952,10 @@ export type KnowledgeArchiveWidgetResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeArchiveWidgetResult;
 };
+
+export type KnowledgeArchiveWidgetResponse = KnowledgeArchiveWidgetResponses[keyof KnowledgeArchiveWidgetResponses];
 
 export type KnowledgeGetWidgetData = {
     body?: never;
@@ -2834,8 +10008,10 @@ export type KnowledgeGetWidgetResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeGetWidgetResult;
 };
+
+export type KnowledgeGetWidgetResponse = KnowledgeGetWidgetResponses[keyof KnowledgeGetWidgetResponses];
 
 export type KnowledgeListWidgetsData = {
     body?: never;
@@ -2886,8 +10062,10 @@ export type KnowledgeListWidgetsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeListWidgetsResult;
 };
+
+export type KnowledgeListWidgetsResponse = KnowledgeListWidgetsResponses[keyof KnowledgeListWidgetsResponses];
 
 export type KnowledgePublishWidgetData = {
     body: {
@@ -2935,8 +10113,10 @@ export type KnowledgePublishWidgetResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgePublishWidgetResult;
 };
+
+export type KnowledgePublishWidgetResponse = KnowledgePublishWidgetResponses[keyof KnowledgePublishWidgetResponses];
 
 export type KnowledgeSaveWidgetData = {
     body: {
@@ -2996,8 +10176,10 @@ export type KnowledgeSaveWidgetResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeSaveWidgetResult;
 };
+
+export type KnowledgeSaveWidgetResponse = KnowledgeSaveWidgetResponses[keyof KnowledgeSaveWidgetResponses];
 
 export type KnowledgeArchivePageData = {
     body: {
@@ -3056,8 +10238,10 @@ export type KnowledgeArchivePageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeArchivePageResult;
 };
+
+export type KnowledgeArchivePageResponse = KnowledgeArchivePageResponses[keyof KnowledgeArchivePageResponses];
 
 export type KnowledgeCreateImageUploadUrlData = {
     body: {
@@ -3112,8 +10296,10 @@ export type KnowledgeCreateImageUploadUrlResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeCreateImageUploadUrlResult;
 };
+
+export type KnowledgeCreateImageUploadUrlResponse = KnowledgeCreateImageUploadUrlResponses[keyof KnowledgeCreateImageUploadUrlResponses];
 
 export type KnowledgeCreatePageData = {
     body: {
@@ -3174,8 +10360,10 @@ export type KnowledgeCreatePageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeCreatePageResult;
 };
+
+export type KnowledgeCreatePageResponse = KnowledgeCreatePageResponses[keyof KnowledgeCreatePageResponses];
 
 export type KnowledgeGetPageData = {
     body?: never;
@@ -3227,8 +10415,10 @@ export type KnowledgeGetPageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeGetPageResult;
 };
+
+export type KnowledgeGetPageResponse = KnowledgeGetPageResponses[keyof KnowledgeGetPageResponses];
 
 export type KnowledgeGetPageRevisionData = {
     body?: never;
@@ -3281,8 +10471,10 @@ export type KnowledgeGetPageRevisionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeGetPageRevisionResult;
 };
+
+export type KnowledgeGetPageRevisionResponse = KnowledgeGetPageRevisionResponses[keyof KnowledgeGetPageRevisionResponses];
 
 export type KnowledgeListPageRevisionsData = {
     body?: never;
@@ -3334,8 +10526,10 @@ export type KnowledgeListPageRevisionsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeListPageRevisionsResult;
 };
+
+export type KnowledgeListPageRevisionsResponse = KnowledgeListPageRevisionsResponses[keyof KnowledgeListPageRevisionsResponses];
 
 export type KnowledgeListPagesData = {
     body?: never;
@@ -3381,8 +10575,10 @@ export type KnowledgeListPagesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeListPagesResult;
 };
+
+export type KnowledgeListPagesResponse = KnowledgeListPagesResponses[keyof KnowledgeListPagesResponses];
 
 export type KnowledgeMovePageData = {
     body: {
@@ -3438,8 +10634,10 @@ export type KnowledgeMovePageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeMovePageResult;
 };
+
+export type KnowledgeMovePageResponse = KnowledgeMovePageResponses[keyof KnowledgeMovePageResponses];
 
 export type KnowledgePublishPageData = {
     body: {
@@ -3493,8 +10691,10 @@ export type KnowledgePublishPageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgePublishPageResult;
 };
+
+export type KnowledgePublishPageResponse = KnowledgePublishPageResponses[keyof KnowledgePublishPageResponses];
 
 export type KnowledgeRestorePageRevisionData = {
     body: {
@@ -3554,8 +10754,10 @@ export type KnowledgeRestorePageRevisionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeRestorePageRevisionResult;
 };
+
+export type KnowledgeRestorePageRevisionResponse = KnowledgeRestorePageRevisionResponses[keyof KnowledgeRestorePageRevisionResponses];
 
 export type KnowledgeSavePageDraftData = {
     body: {
@@ -3615,8 +10817,10 @@ export type KnowledgeSavePageDraftResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeSavePageDraftResult;
 };
+
+export type KnowledgeSavePageDraftResponse = KnowledgeSavePageDraftResponses[keyof KnowledgeSavePageDraftResponses];
 
 export type KnowledgeSearchPagesData = {
     body?: never;
@@ -3662,8 +10866,10 @@ export type KnowledgeSearchPagesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeSearchPagesResult;
 };
+
+export type KnowledgeSearchPagesResponse = KnowledgeSearchPagesResponses[keyof KnowledgeSearchPagesResponses];
 
 export type KnowledgeUnpublishPageData = {
     body: {
@@ -3717,8 +10923,10 @@ export type KnowledgeUnpublishPageResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeUnpublishPageResult;
 };
+
+export type KnowledgeUnpublishPageResponse = KnowledgeUnpublishPageResponses[keyof KnowledgeUnpublishPageResponses];
 
 export type KnowledgeUpdatePageDraftData = {
     body: {
@@ -3780,8 +10988,10 @@ export type KnowledgeUpdatePageDraftResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeUpdatePageDraftResult;
 };
+
+export type KnowledgeUpdatePageDraftResponse = KnowledgeUpdatePageDraftResponses[keyof KnowledgeUpdatePageDraftResponses];
 
 export type KnowledgeUpdateSettingsData = {
     body: {
@@ -3845,8 +11055,10 @@ export type KnowledgeUpdateSettingsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: KnowledgeUpdateSettingsResult;
 };
+
+export type KnowledgeUpdateSettingsResponse = KnowledgeUpdateSettingsResponses[keyof KnowledgeUpdateSettingsResponses];
 
 export type IntegrationsGetPostHogSupportIdentityData = {
     body?: never;
@@ -3890,8 +11102,10 @@ export type IntegrationsGetPostHogSupportIdentityResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: IntegrationsGetPostHogSupportIdentityResult;
 };
+
+export type IntegrationsGetPostHogSupportIdentityResponse = IntegrationsGetPostHogSupportIdentityResponses[keyof IntegrationsGetPostHogSupportIdentityResponses];
 
 export type NotificationsGetSettingsData = {
     body?: never;
@@ -3936,8 +11150,10 @@ export type NotificationsGetSettingsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: NotificationsGetSettingsResult;
 };
+
+export type NotificationsGetSettingsResponse = NotificationsGetSettingsResponses[keyof NotificationsGetSettingsResponses];
 
 export type NotificationsSendTestData = {
     body: {
@@ -3984,8 +11200,10 @@ export type NotificationsSendTestResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: NotificationsSendTestResult;
 };
+
+export type NotificationsSendTestResponse = NotificationsSendTestResponses[keyof NotificationsSendTestResponses];
 
 export type NotificationsSubscribePushData = {
     body: {
@@ -4040,8 +11258,10 @@ export type NotificationsSubscribePushResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: NotificationsSubscribePushResult;
 };
+
+export type NotificationsSubscribePushResponse = NotificationsSubscribePushResponses[keyof NotificationsSubscribePushResponses];
 
 export type NotificationsUnsubscribePushData = {
     body: {
@@ -4088,8 +11308,10 @@ export type NotificationsUnsubscribePushResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: NotificationsUnsubscribePushResult;
 };
+
+export type NotificationsUnsubscribePushResponse = NotificationsUnsubscribePushResponses[keyof NotificationsUnsubscribePushResponses];
 
 export type NotificationsUpdatePreferencesData = {
     body: {
@@ -4152,8 +11374,10 @@ export type NotificationsUpdatePreferencesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: NotificationsUpdatePreferencesResult;
 };
+
+export type NotificationsUpdatePreferencesResponse = NotificationsUpdatePreferencesResponses[keyof NotificationsUpdatePreferencesResponses];
 
 export type OcelotAuthorizeToolActionData = {
     body: {
@@ -4200,8 +11424,10 @@ export type OcelotAuthorizeToolActionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotAuthorizeToolActionResult;
 };
+
+export type OcelotAuthorizeToolActionResponse = OcelotAuthorizeToolActionResponses[keyof OcelotAuthorizeToolActionResponses];
 
 export type OcelotCancelRunData = {
     body: {
@@ -4252,8 +11478,10 @@ export type OcelotCancelRunResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotCancelRunResult;
 };
+
+export type OcelotCancelRunResponse = OcelotCancelRunResponses[keyof OcelotCancelRunResponses];
 
 export type OcelotCompleteToolActionData = {
     body: {
@@ -4301,8 +11529,10 @@ export type OcelotCompleteToolActionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotCompleteToolActionResult;
 };
+
+export type OcelotCompleteToolActionResponse = OcelotCompleteToolActionResponses[keyof OcelotCompleteToolActionResponses];
 
 export type OcelotCreateOcelotThreadData = {
     body: {
@@ -4353,8 +11583,10 @@ export type OcelotCreateOcelotThreadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotCreateOcelotThreadResult;
 };
+
+export type OcelotCreateOcelotThreadResponse = OcelotCreateOcelotThreadResponses[keyof OcelotCreateOcelotThreadResponses];
 
 export type OcelotDeleteNoteData = {
     body: {
@@ -4401,8 +11633,10 @@ export type OcelotDeleteNoteResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotDeleteNoteResult;
 };
+
+export type OcelotDeleteNoteResponse = OcelotDeleteNoteResponses[keyof OcelotDeleteNoteResponses];
 
 export type OcelotDeleteOcelotThreadData = {
     body: {
@@ -4455,8 +11689,10 @@ export type OcelotDeleteOcelotThreadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotDeleteOcelotThreadResult;
 };
+
+export type OcelotDeleteOcelotThreadResponse = OcelotDeleteOcelotThreadResponses[keyof OcelotDeleteOcelotThreadResponses];
 
 export type OcelotGetOcelotChatPolicyData = {
     body?: never;
@@ -4507,8 +11743,10 @@ export type OcelotGetOcelotChatPolicyResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotGetOcelotChatPolicyResult;
 };
+
+export type OcelotGetOcelotChatPolicyResponse = OcelotGetOcelotChatPolicyResponses[keyof OcelotGetOcelotChatPolicyResponses];
 
 export type OcelotGetOcelotConfigData = {
     body?: never;
@@ -4553,8 +11791,10 @@ export type OcelotGetOcelotConfigResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotGetOcelotConfigResult;
 };
+
+export type OcelotGetOcelotConfigResponse = OcelotGetOcelotConfigResponses[keyof OcelotGetOcelotConfigResponses];
 
 export type OcelotGetOcelotThreadData = {
     body?: never;
@@ -4612,8 +11852,10 @@ export type OcelotGetOcelotThreadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotGetOcelotThreadResult;
 };
+
+export type OcelotGetOcelotThreadResponse = OcelotGetOcelotThreadResponses[keyof OcelotGetOcelotThreadResponses];
 
 export type OcelotGetOcelotUsageStatsData = {
     body?: never;
@@ -4658,8 +11900,10 @@ export type OcelotGetOcelotUsageStatsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotGetOcelotUsageStatsResult;
 };
+
+export type OcelotGetOcelotUsageStatsResponse = OcelotGetOcelotUsageStatsResponses[keyof OcelotGetOcelotUsageStatsResponses];
 
 export type OcelotListNotesData = {
     body?: never;
@@ -4706,8 +11950,10 @@ export type OcelotListNotesResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotListNotesResult;
 };
+
+export type OcelotListNotesResponse = OcelotListNotesResponses[keyof OcelotListNotesResponses];
 
 export type OcelotListOcelotThreadsData = {
     body?: never;
@@ -4758,8 +12004,10 @@ export type OcelotListOcelotThreadsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotListOcelotThreadsResult;
 };
+
+export type OcelotListOcelotThreadsResponse = OcelotListOcelotThreadsResponses[keyof OcelotListOcelotThreadsResponses];
 
 export type OcelotRenameOcelotThreadData = {
     body: {
@@ -4819,8 +12067,10 @@ export type OcelotRenameOcelotThreadResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotRenameOcelotThreadResult;
 };
+
+export type OcelotRenameOcelotThreadResponse = OcelotRenameOcelotThreadResponses[keyof OcelotRenameOcelotThreadResponses];
 
 export type OcelotReleaseToolActionData = {
     body: {
@@ -4868,8 +12118,10 @@ export type OcelotReleaseToolActionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotReleaseToolActionResult;
 };
+
+export type OcelotReleaseToolActionResponse = OcelotReleaseToolActionResponses[keyof OcelotReleaseToolActionResponses];
 
 export type OcelotSaveNoteData = {
     body: {
@@ -4924,8 +12176,10 @@ export type OcelotSaveNoteResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotSaveNoteResult;
 };
+
+export type OcelotSaveNoteResponse = OcelotSaveNoteResponses[keyof OcelotSaveNoteResponses];
 
 export type OcelotUpdateNoteData = {
     body: {
@@ -4975,8 +12229,10 @@ export type OcelotUpdateNoteResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotUpdateNoteResult;
 };
+
+export type OcelotUpdateNoteResponse = OcelotUpdateNoteResponses[keyof OcelotUpdateNoteResponses];
 
 export type OcelotUpdateOcelotConfigData = {
     body: {
@@ -5046,8 +12302,10 @@ export type OcelotUpdateOcelotConfigResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OcelotUpdateOcelotConfigResult;
 };
+
+export type OcelotUpdateOcelotConfigResponse = OcelotUpdateOcelotConfigResponses[keyof OcelotUpdateOcelotConfigResponses];
 
 export type OrganizationsListCustomDomainsData = {
     body?: never;
@@ -5092,8 +12350,10 @@ export type OrganizationsListCustomDomainsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListCustomDomainsResult;
 };
+
+export type OrganizationsListCustomDomainsResponse = OrganizationsListCustomDomainsResponses[keyof OrganizationsListCustomDomainsResponses];
 
 export type OrganizationsAddCustomDomainData = {
     body: {
@@ -5141,8 +12401,10 @@ export type OrganizationsAddCustomDomainResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsAddCustomDomainResult;
 };
+
+export type OrganizationsAddCustomDomainResponse = OrganizationsAddCustomDomainResponses[keyof OrganizationsAddCustomDomainResponses];
 
 export type OrganizationsCheckCustomDomainData = {
     body: {
@@ -5189,8 +12451,10 @@ export type OrganizationsCheckCustomDomainResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsCheckCustomDomainResult;
 };
+
+export type OrganizationsCheckCustomDomainResponse = OrganizationsCheckCustomDomainResponses[keyof OrganizationsCheckCustomDomainResponses];
 
 export type OrganizationsRemoveCustomDomainData = {
     body: {
@@ -5237,8 +12501,10 @@ export type OrganizationsRemoveCustomDomainResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsRemoveCustomDomainResult;
 };
+
+export type OrganizationsRemoveCustomDomainResponse = OrganizationsRemoveCustomDomainResponses[keyof OrganizationsRemoveCustomDomainResponses];
 
 export type OrganizationsGetDomainConnectAvailabilityData = {
     body?: never;
@@ -5284,8 +12550,10 @@ export type OrganizationsGetDomainConnectAvailabilityResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetDomainConnectAvailabilityResult;
 };
+
+export type OrganizationsGetDomainConnectAvailabilityResponse = OrganizationsGetDomainConnectAvailabilityResponses[keyof OrganizationsGetDomainConnectAvailabilityResponses];
 
 export type OrganizationsCreateDomainConnectUrlData = {
     body: {
@@ -5332,8 +12600,10 @@ export type OrganizationsCreateDomainConnectUrlResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsCreateDomainConnectUrlResult;
 };
+
+export type OrganizationsCreateDomainConnectUrlResponse = OrganizationsCreateDomainConnectUrlResponses[keyof OrganizationsCreateDomainConnectUrlResponses];
 
 export type OrganizationsApproveAccessRequestData = {
     body: {
@@ -5389,8 +12659,10 @@ export type OrganizationsApproveAccessRequestResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsApproveAccessRequestResult;
 };
+
+export type OrganizationsApproveAccessRequestResponse = OrganizationsApproveAccessRequestResponses[keyof OrganizationsApproveAccessRequestResponses];
 
 export type OrganizationsCreateGameOAuthClientData = {
     body: {
@@ -5440,8 +12712,10 @@ export type OrganizationsCreateGameOAuthClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsCreateGameOAuthClientResult;
 };
+
+export type OrganizationsCreateGameOAuthClientResponse = OrganizationsCreateGameOAuthClientResponses[keyof OrganizationsCreateGameOAuthClientResponses];
 
 export type OrganizationsCreateAccessGrantData = {
     body: {
@@ -5692,8 +12966,10 @@ export type OrganizationsCreateAccessGrantResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsCreateAccessGrantResult;
 };
+
+export type OrganizationsCreateAccessGrantResponse = OrganizationsCreateAccessGrantResponses[keyof OrganizationsCreateAccessGrantResponses];
 
 export type OrganizationsCreateAccessRequestData = {
     body: {
@@ -5949,8 +13225,10 @@ export type OrganizationsCreateAccessRequestResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsCreateAccessRequestResult;
 };
+
+export type OrganizationsCreateAccessRequestResponse = OrganizationsCreateAccessRequestResponses[keyof OrganizationsCreateAccessRequestResponses];
 
 export type OrganizationsDenyAccessRequestData = {
     body: {
@@ -6006,8 +13284,10 @@ export type OrganizationsDenyAccessRequestResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsDenyAccessRequestResult;
 };
+
+export type OrganizationsDenyAccessRequestResponse = OrganizationsDenyAccessRequestResponses[keyof OrganizationsDenyAccessRequestResponses];
 
 export type OrganizationsDeleteGameOAuthClientData = {
     body: {
@@ -6060,8 +13340,10 @@ export type OrganizationsDeleteGameOAuthClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsDeleteGameOAuthClientResult;
 };
+
+export type OrganizationsDeleteGameOAuthClientResponse = OrganizationsDeleteGameOAuthClientResponses[keyof OrganizationsDeleteGameOAuthClientResponses];
 
 export type OrganizationsGetCurrentOrganizationMemberInfoData = {
     body?: never;
@@ -6106,8 +13388,10 @@ export type OrganizationsGetCurrentOrganizationMemberInfoResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetCurrentOrganizationMemberInfoResult;
 };
+
+export type OrganizationsGetCurrentOrganizationMemberInfoResponse = OrganizationsGetCurrentOrganizationMemberInfoResponses[keyof OrganizationsGetCurrentOrganizationMemberInfoResponses];
 
 export type OrganizationsGetOrganizationOverviewData = {
     body?: never;
@@ -6158,8 +13442,10 @@ export type OrganizationsGetOrganizationOverviewResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetOrganizationOverviewResult;
 };
+
+export type OrganizationsGetOrganizationOverviewResponse = OrganizationsGetOrganizationOverviewResponses[keyof OrganizationsGetOrganizationOverviewResponses];
 
 export type OrganizationsGetOrganizationRouteAccessData = {
     body?: never;
@@ -6204,8 +13490,10 @@ export type OrganizationsGetOrganizationRouteAccessResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetOrganizationRouteAccessResult;
 };
+
+export type OrganizationsGetOrganizationRouteAccessResponse = OrganizationsGetOrganizationRouteAccessResponses[keyof OrganizationsGetOrganizationRouteAccessResponses];
 
 export type OrganizationsGetOrganizationSubscriptionData = {
     body: {
@@ -6250,8 +13538,10 @@ export type OrganizationsGetOrganizationSubscriptionResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetOrganizationSubscriptionResult;
 };
+
+export type OrganizationsGetOrganizationSubscriptionResponse = OrganizationsGetOrganizationSubscriptionResponses[keyof OrganizationsGetOrganizationSubscriptionResponses];
 
 export type OrganizationsGetStatusPageConfigData = {
     body?: never;
@@ -6296,8 +13586,10 @@ export type OrganizationsGetStatusPageConfigResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsGetStatusPageConfigResult;
 };
+
+export type OrganizationsGetStatusPageConfigResponse = OrganizationsGetStatusPageConfigResponses[keyof OrganizationsGetStatusPageConfigResponses];
 
 export type OrganizationsListAccessGrantsData = {
     body?: never;
@@ -6350,8 +13642,10 @@ export type OrganizationsListAccessGrantsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListAccessGrantsResult;
 };
+
+export type OrganizationsListAccessGrantsResponse = OrganizationsListAccessGrantsResponses[keyof OrganizationsListAccessGrantsResponses];
 
 export type OrganizationsListOrganizationTeamData = {
     body?: never;
@@ -6396,8 +13690,10 @@ export type OrganizationsListOrganizationTeamResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListOrganizationTeamResult;
 };
+
+export type OrganizationsListOrganizationTeamResponse = OrganizationsListOrganizationTeamResponses[keyof OrganizationsListOrganizationTeamResponses];
 
 export type OrganizationsListAccessRequestsData = {
     body?: never;
@@ -6451,8 +13747,10 @@ export type OrganizationsListAccessRequestsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListAccessRequestsResult;
 };
+
+export type OrganizationsListAccessRequestsResponse = OrganizationsListAccessRequestsResponses[keyof OrganizationsListAccessRequestsResponses];
 
 export type OrganizationsListGameOAuthClientsData = {
     body?: never;
@@ -6497,8 +13795,10 @@ export type OrganizationsListGameOAuthClientsResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListGameOAuthClientsResult;
 };
+
+export type OrganizationsListGameOAuthClientsResponse = OrganizationsListGameOAuthClientsResponses[keyof OrganizationsListGameOAuthClientsResponses];
 
 export type OrganizationsListServersForAccessControlData = {
     body?: never;
@@ -6543,8 +13843,10 @@ export type OrganizationsListServersForAccessControlResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsListServersForAccessControlResult;
 };
+
+export type OrganizationsListServersForAccessControlResponse = OrganizationsListServersForAccessControlResponses[keyof OrganizationsListServersForAccessControlResponses];
 
 export type OrganizationsRevokeAccessGrantData = {
     body: {
@@ -6599,8 +13901,10 @@ export type OrganizationsRevokeAccessGrantResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsRevokeAccessGrantResult;
 };
+
+export type OrganizationsRevokeAccessGrantResponse = OrganizationsRevokeAccessGrantResponses[keyof OrganizationsRevokeAccessGrantResponses];
 
 export type OrganizationsRotateGameOAuthClientSecretData = {
     body: {
@@ -6653,8 +13957,10 @@ export type OrganizationsRotateGameOAuthClientSecretResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsRotateGameOAuthClientSecretResult;
 };
+
+export type OrganizationsRotateGameOAuthClientSecretResponse = OrganizationsRotateGameOAuthClientSecretResponses[keyof OrganizationsRotateGameOAuthClientSecretResponses];
 
 export type OrganizationsUpdateStatusPageConfigData = {
     body: {
@@ -6717,8 +14023,10 @@ export type OrganizationsUpdateStatusPageConfigResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsUpdateStatusPageConfigResult;
 };
+
+export type OrganizationsUpdateStatusPageConfigResponse = OrganizationsUpdateStatusPageConfigResponses[keyof OrganizationsUpdateStatusPageConfigResponses];
 
 export type OrganizationsUpdateGameOAuthClientData = {
     body: {
@@ -6776,8 +14084,10 @@ export type OrganizationsUpdateGameOAuthClientResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: OrganizationsUpdateGameOAuthClientResult;
 };
+
+export type OrganizationsUpdateGameOAuthClientResponse = OrganizationsUpdateGameOAuthClientResponses[keyof OrganizationsUpdateGameOAuthClientResponses];
 
 export type ServersCreateConsoleCommandBookmarkData = {
     body: {
@@ -6826,8 +14136,10 @@ export type ServersCreateConsoleCommandBookmarkResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersCreateConsoleCommandBookmarkResult;
 };
+
+export type ServersCreateConsoleCommandBookmarkResponse = ServersCreateConsoleCommandBookmarkResponses[keyof ServersCreateConsoleCommandBookmarkResponses];
 
 export type ServersCreateFileAccessRequestData = {
     body: {
@@ -6891,8 +14203,10 @@ export type ServersCreateFileAccessRequestResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersCreateFileAccessRequestResult;
 };
+
+export type ServersCreateFileAccessRequestResponse = ServersCreateFileAccessRequestResponses[keyof ServersCreateFileAccessRequestResponses];
 
 export type ServersCreateServerData = {
     body: {
@@ -6945,8 +14259,10 @@ export type ServersCreateServerResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersCreateServerResult;
 };
+
+export type ServersCreateServerResponse = ServersCreateServerResponses[keyof ServersCreateServerResponses];
 
 export type ServersDeleteConsoleCommandBookmarkData = {
     body: {
@@ -6999,8 +14315,10 @@ export type ServersDeleteConsoleCommandBookmarkResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersDeleteConsoleCommandBookmarkResult;
 };
+
+export type ServersDeleteConsoleCommandBookmarkResponse = ServersDeleteConsoleCommandBookmarkResponses[keyof ServersDeleteConsoleCommandBookmarkResponses];
 
 export type ServersDeleteServerData = {
     body: {
@@ -7047,8 +14365,10 @@ export type ServersDeleteServerResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersDeleteServerResult;
 };
+
+export type ServersDeleteServerResponse = ServersDeleteServerResponses[keyof ServersDeleteServerResponses];
 
 export type ServersExecuteConsoleCommandData = {
     body: {
@@ -7115,8 +14435,10 @@ export type ServersExecuteConsoleCommandResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersExecuteConsoleCommandResult;
 };
+
+export type ServersExecuteConsoleCommandResponse = ServersExecuteConsoleCommandResponses[keyof ServersExecuteConsoleCommandResponses];
 
 export type ServersGetLuckPermsSnapshotData = {
     body: {
@@ -7178,8 +14500,10 @@ export type ServersGetLuckPermsSnapshotResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersGetLuckPermsSnapshotResult;
 };
+
+export type ServersGetLuckPermsSnapshotResponse = ServersGetLuckPermsSnapshotResponses[keyof ServersGetLuckPermsSnapshotResponses];
 
 export type ServersGetServerForOrganizationData = {
     body?: never;
@@ -7232,8 +14556,10 @@ export type ServersGetServerForOrganizationResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersGetServerForOrganizationResult;
 };
+
+export type ServersGetServerForOrganizationResponse = ServersGetServerForOrganizationResponses[keyof ServersGetServerForOrganizationResponses];
 
 export type ServersGetServerRouteAccessData = {
     body?: never;
@@ -7280,8 +14606,10 @@ export type ServersGetServerRouteAccessResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersGetServerRouteAccessResult;
 };
+
+export type ServersGetServerRouteAccessResponse = ServersGetServerRouteAccessResponses[keyof ServersGetServerRouteAccessResponses];
 
 export type ServersGetSharedNetworkWorkspaceData = {
     body?: never;
@@ -7332,8 +14660,10 @@ export type ServersGetSharedNetworkWorkspaceResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersGetSharedNetworkWorkspaceResult;
 };
+
+export type ServersGetSharedNetworkWorkspaceResponse = ServersGetSharedNetworkWorkspaceResponses[keyof ServersGetSharedNetworkWorkspaceResponses];
 
 export type ServersGetSharedServerWorkspaceData = {
     body?: never;
@@ -7380,8 +14710,10 @@ export type ServersGetSharedServerWorkspaceResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersGetSharedServerWorkspaceResult;
 };
+
+export type ServersGetSharedServerWorkspaceResponse = ServersGetSharedServerWorkspaceResponses[keyof ServersGetSharedServerWorkspaceResponses];
 
 export type ServersListConsoleCommandBookmarksData = {
     body?: never;
@@ -7434,8 +14766,10 @@ export type ServersListConsoleCommandBookmarksResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersListConsoleCommandBookmarksResult;
 };
+
+export type ServersListConsoleCommandBookmarksResponse = ServersListConsoleCommandBookmarksResponses[keyof ServersListConsoleCommandBookmarksResponses];
 
 export type ServersListNetworkServersData = {
     body?: never;
@@ -7486,8 +14820,10 @@ export type ServersListNetworkServersResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersListNetworkServersResult;
 };
+
+export type ServersListNetworkServersResponse = ServersListNetworkServersResponses[keyof ServersListNetworkServersResponses];
 
 export type ServersListServersData = {
     body?: never;
@@ -7538,8 +14874,10 @@ export type ServersListServersResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersListServersResult;
 };
+
+export type ServersListServersResponse = ServersListServersResponses[keyof ServersListServersResponses];
 
 export type ServersRecordServerVisitData = {
     body: {
@@ -7592,8 +14930,10 @@ export type ServersRecordServerVisitResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersRecordServerVisitResult;
 };
+
+export type ServersRecordServerVisitResponse = ServersRecordServerVisitResponses[keyof ServersRecordServerVisitResponses];
 
 export type ServersRegenerateAgentKeyData = {
     body: {
@@ -7646,8 +14986,10 @@ export type ServersRegenerateAgentKeyResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersRegenerateAgentKeyResult;
 };
+
+export type ServersRegenerateAgentKeyResponse = ServersRegenerateAgentKeyResponses[keyof ServersRegenerateAgentKeyResponses];
 
 export type ServersReorderConsoleCommandBookmarksData = {
     body: {
@@ -7700,8 +15042,10 @@ export type ServersReorderConsoleCommandBookmarksResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersReorderConsoleCommandBookmarksResult;
 };
+
+export type ServersReorderConsoleCommandBookmarksResponse = ServersReorderConsoleCommandBookmarksResponses[keyof ServersReorderConsoleCommandBookmarksResponses];
 
 export type ServersResolveLuckPermsUsernameData = {
     body: {
@@ -7762,8 +15106,10 @@ export type ServersResolveLuckPermsUsernameResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersResolveLuckPermsUsernameResult;
 };
+
+export type ServersResolveLuckPermsUsernameResponse = ServersResolveLuckPermsUsernameResponses[keyof ServersResolveLuckPermsUsernameResponses];
 
 export type ServersSaveSharedNetworkWorkspaceData = {
     body: {
@@ -7829,8 +15175,10 @@ export type ServersSaveSharedNetworkWorkspaceResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersSaveSharedNetworkWorkspaceResult;
 };
+
+export type ServersSaveSharedNetworkWorkspaceResponse = ServersSaveSharedNetworkWorkspaceResponses[keyof ServersSaveSharedNetworkWorkspaceResponses];
 
 export type ServersSaveSharedServerWorkspaceData = {
     body: {
@@ -7899,8 +15247,10 @@ export type ServersSaveSharedServerWorkspaceResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersSaveSharedServerWorkspaceResult;
 };
+
+export type ServersSaveSharedServerWorkspaceResponse = ServersSaveSharedServerWorkspaceResponses[keyof ServersSaveSharedServerWorkspaceResponses];
 
 export type ServersUpdateConsoleCommandBookmarkData = {
     body: {
@@ -7956,8 +15306,10 @@ export type ServersUpdateConsoleCommandBookmarkResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersUpdateConsoleCommandBookmarkResult;
 };
+
+export type ServersUpdateConsoleCommandBookmarkResponse = ServersUpdateConsoleCommandBookmarkResponses[keyof ServersUpdateConsoleCommandBookmarkResponses];
 
 export type ServersUpdateServerData = {
     body: {
@@ -8018,5 +15370,7 @@ export type ServersUpdateServerResponses = {
     /**
      * OK
      */
-    200: unknown;
+    200: ServersUpdateServerResult;
 };
+
+export type ServersUpdateServerResponse = ServersUpdateServerResponses[keyof ServersUpdateServerResponses];

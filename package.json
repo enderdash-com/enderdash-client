@@ -1,6 +1,6 @@
 {
   "name": "@enderdash/client",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Generated TypeScript client for the Enderdash HTTP API.",
   "keywords": [
     "api-client",

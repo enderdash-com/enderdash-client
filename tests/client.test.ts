@@ -71,6 +71,8 @@ effectTest("queries send plain query parameters to the hosted HTTP API", () =>
     );
     assert.equal(request.headers.get("X-API-Key"), "test-api-key");
     // Responses are plain JSON, without a tRPC `result.data` envelope or superjson metadata.
+    const names: string[] | undefined = result.data?.map((server) => server.name);
+    assert.deepEqual(names, ["lobby"]);
     assert.deepEqual(result.data, servers);
   }),
 );
