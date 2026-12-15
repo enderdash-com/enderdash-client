@@ -25,8 +25,10 @@
   "ignorePatterns": ["dist/**", "src/generated/**"],
   "overrides": [
     {
-      // The effect-test.ts exports register or run Bun tests and end every call chain,
-      // so a data-last overload would have no caller.
+      // This config turns on the missing-pipeable-signature style rule for every file. The
+      // effect-test.ts exports mirror bun:test's fixed-arity test(name, fn, options) and
+      // describe(name, fn) registration calls. They end every call chain, so a data-last
+      // overload would have no caller.
       "files": ["tests/effect-test.ts"],
       "rules": { "effecttsgo/missing-pipeable-signature": "off" }
     },
