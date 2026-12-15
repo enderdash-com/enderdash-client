@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 
-import { Effect } from "effect";
+import { Cause, Effect } from "effect";
 
 import { createClient, createConfig } from "../src/generated/client/index.js";
 import {
@@ -93,7 +93,10 @@ effectTest("mutations send the input as a plain JSON body", () =>
     assert.equal(request.url, "http://localhost:4000/api/http/servers/updateServer");
     assert.equal(request.headers.get("Content-Type"), "application/json");
     assert.equal(request.headers.get("X-API-Key"), null);
-    const body: unknown = yield* Effect.promise(() => request.json());
+    const body: unknown = yield* Effect.tryPromise({
+      try: () => request.json(),
+      catch: (cause) => new Cause.UnknownError(cause, "Failed to read json in test"),
+    });
     assert.deepEqual(body, {
       organizationSlug: "test",
       serverId: "server-1",

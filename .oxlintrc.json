@@ -74,6 +74,7 @@
     }
   ],
   "rules": {
+    "unicorn/no-useless-switch-case": "error",
     "eslint/default-param-last": "error",
     "eslint/guard-for-in": "error",
     "eslint/no-duplicate-imports": ["error", { "allowSeparateTypeImports": true }],
