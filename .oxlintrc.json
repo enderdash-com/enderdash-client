@@ -37,7 +37,7 @@
       }
     },
     {
-      "files": ["scripts/**/*.ts"],
+      "files": ["scripts/**/*.ts", "tests/**/*.ts"],
       "rules": {
         "effecttsgo/global-date": "error",
         "effecttsgo/global-json": "error",
@@ -67,12 +67,6 @@
       "rules": {
         "eslint/no-console": "off"
       }
-    },
-    {
-      // .oxlint-effect.json leaves tests out of the Effect migration, and each test runs its own
-      // program.
-      "files": ["tests/**"],
-      "rules": { "eslint/no-restricted-properties": "off" }
     }
   ],
   "rules": {
