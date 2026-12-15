@@ -36,7 +36,7 @@ effectTest("generation uses the production spec by default", () =>
     expect(Result.isSuccess(result)).toBe(true);
     expect(configs).toHaveLength(1);
     expect(configs[0]?.input).toBe(DEFAULT_OPENAPI_SPEC);
-    expect(configs[0]?.output).toBe(GENERATED_OUTPUT);
+    expect(configs[0]?.output).toMatchObject({ path: GENERATED_OUTPUT });
   }),
 );
 

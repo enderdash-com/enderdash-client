@@ -3,9 +3,6 @@
  *
  * @module
  */
-import { configureTRPCHeyApiClient } from "@trpc/openapi/heyapi";
-import superjson from "superjson";
-
 import {
   createClient as createHeyApiClient,
   createConfig,
@@ -18,8 +15,13 @@ export type { Client } from "./generated/client/index.js";
 export { Sdk } from "./generated/sdk.gen.js";
 export type * from "./generated/types.gen.js";
 
+/** The Enderdash HTTP API on the hosted app. */
+export const DEFAULT_ENDERDASH_BASE_URL = "https://app.enderdash.com/api/http";
+
 export interface EnderdashClientOptions {
+  /** A user API key. The client sends it in the `X-API-Key` header. */
   apiKey?: string;
+  /** The HTTP API base URL. Defaults to {@link DEFAULT_ENDERDASH_BASE_URL}. */
   baseUrl?: string;
   fetch?: typeof fetch;
   headers?: HeadersInit;
@@ -35,24 +37,17 @@ export function configureEnderdashClient(
     headers.set("X-API-Key", options.apiKey);
   }
 
-  configureTRPCHeyApiClient(targetClient, {
-    baseUrl: options.baseUrl ?? "https://app.enderdash.com/api/trpc",
-    fetch: options.fetch,
+  targetClient.setConfig({
+    baseUrl: options.baseUrl ?? DEFAULT_ENDERDASH_BASE_URL,
     headers,
-    transformer: superjson,
+    ...(options.fetch === undefined ? {} : { fetch: options.fetch }),
   });
 
   return targetClient;
 }
 
 export function createEnderdashHeyApiClient(options: EnderdashClientOptions = {}): Client {
-  const targetClient = createHeyApiClient(
-    createConfig({
-      baseUrl: options.baseUrl ?? "https://app.enderdash.com/api/trpc",
-    }),
-  );
-
-  return configureEnderdashClient(targetClient, options);
+  return configureEnderdashClient(createHeyApiClient(createConfig()), options);
 }
 
 export function createEnderdashClient(options: EnderdashClientOptions = {}): Sdk {

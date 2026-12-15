@@ -1,5 +1,4 @@
 import type { UserConfig } from "@hey-api/openapi-ts";
-import { createTRPCHeyApiTypeResolvers } from "@trpc/openapi/heyapi";
 import { Config, Context, Effect, Schema } from "effect";
 
 export const DEFAULT_OPENAPI_SPEC = "https://app.enderdash.com/openapi.json";
@@ -33,12 +32,30 @@ const openApiSpec = Config.String("ENDERDASH_OPENAPI_SPEC").pipe(
 function clientConfig(input: string): ClientConfig {
   return {
     input,
-    output: GENERATED_OUTPUT,
+    output: {
+      path: GENERATED_OUTPUT,
+      // Hey API leaves trailing spaces on blank lines, and the pre-commit whitespace check
+      // rejects them. Oxfmt ignores the generated code, so strip only the trailing spaces.
+      postProcess: [
+        {
+          command: "find",
+          args: [
+            "{{path}}",
+            "-name",
+            "*.ts",
+            "-exec",
+            "perl",
+            "-pi",
+            "-e",
+            String.raw`s/[ \t]+$//`,
+            "{}",
+            "+",
+          ],
+        },
+      ],
+    },
     plugins: [
-      {
-        name: "@hey-api/typescript",
-        $resolvers: createTRPCHeyApiTypeResolvers(),
-      },
+      "@hey-api/typescript",
       "@hey-api/client-fetch",
       {
         name: "@hey-api/sdk",
