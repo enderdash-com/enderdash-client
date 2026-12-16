@@ -43,6 +43,26 @@ const enderdash = createEnderdashClient({
 });
 ```
 
+## Match a request to a server log
+
+If your server accepts `X-Request-ID`, generate a fresh opaque ID for each call. Pass it in the call's `headers` so concurrent requests keep separate IDs. For example, with the low-level client:
+
+```ts
+import { createEnderdashHeyApiClient } from "@enderdash/client";
+
+const client = createEnderdashHeyApiClient({
+  apiKey: process.env.ENDERDASH_API_KEY,
+});
+const requestId = crypto.randomUUID();
+const { response } = await client.get({
+  url: "/servers/listServers",
+  query: { organizationSlug: "test" },
+  headers: { "X-Request-ID": requestId },
+});
+```
+
+If you collect diagnostics, record only the operation name, request ID and `response.status`. Keep headers, URLs, request bodies and credentials out of logs. The server may assign its own ID. Browser requests need the server to allow this header through CORS.
+
 ## Regenerate
 
 ```bash

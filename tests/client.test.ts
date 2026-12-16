@@ -44,10 +44,13 @@ effectTest.each([
     const { fetch, requests } = recordingFetch(() => Response.json({ ok: true }));
     const client = create({ apiKey: "test-api-key", baseUrl: "https://example.com/api", fetch });
 
-    yield* Effect.promise(() => client.get({ url: "/health" }));
+    yield* Effect.promise(() =>
+      client.get({ url: "/health", headers: { "X-Request-ID": "test-reference" } }),
+    );
 
     const request = onlyRequest(requests);
     assert.equal(request.url, "https://example.com/api/health");
+    assert.equal(request.headers.get("X-Request-ID"), "test-reference");
     assert.equal(request.headers.get("X-API-Key"), "test-api-key");
   }),
 );
