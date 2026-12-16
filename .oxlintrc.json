@@ -74,6 +74,9 @@
     }
   ],
   "rules": {
+    "unicorn/no-process-exit": "error",
+    "promise/no-multiple-resolved": "error",
+    "promise/no-nesting": "error",
     "unicorn/no-useless-switch-case": "error",
     "eslint/default-param-last": "error",
     "eslint/guard-for-in": "error",
@@ -230,7 +233,7 @@
     "eslint/no-negated-condition": "off",
     "unicorn/no-negated-condition": "off",
     // Duplicates typescript/require-await, which is type-aware and scoped per file.
-    "eslint/require-await": "off",
+    "eslint/require-await": "error",
     // Conflicts with typescript/prefer-nullish-coalescing, which prefers ?? and ?. checks.
     "typescript/strict-boolean-expressions": "off",
     "typescript/consistent-type-imports": "error",
@@ -238,7 +241,7 @@
     "typescript/no-explicit-any": "error",
     "eslint/eqeqeq": ["error", "always", { "null": "ignore" }],
     "eslint/no-console": "error",
-    "eslint/no-await-in-loop": "off",
+    "eslint/no-await-in-loop": "error",
     "import/no-duplicates": "error",
     "import/no-cycle": ["error", { "ignoreTypes": true }],
     "promise/catch-or-return": "error",
