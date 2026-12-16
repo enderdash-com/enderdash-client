@@ -55,7 +55,7 @@ effectTest("generator failures surface as a typed error with the spec source", (
     const failure = Result.getFailure(result);
     expect(Option.isSome(failure)).toBe(true);
     expect(Option.exists(failure, Schema.is(GenerateClientError))).toBe(true);
-    expect(Option.map(failure, (error) => error.message)).toStrictEqual(
+    expect(failure.pipe(Option.map((error) => error.message))).toStrictEqual(
       Option.some("Could not generate the client from ./missing.json"),
     );
   }),
