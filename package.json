@@ -59,16 +59,16 @@
   },
   "devDependencies": {
     "@effect/platform-bun": "4.2.1",
-    "@effect/tsgo": "0.77.1",
+    "@effect/tsgo": "0.79.0",
     "@hey-api/openapi-ts": "^0.99.0",
-    "@types/bun": "1.4.5",
+    "@types/bun": "1.5.0",
     "@types/node": "^26.0.0",
     "@typescript/typescript6": "6.0.2",
     "effect": "4.2.1",
-    "lefthook": "2.3.2",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "tsrs": "7.1.0-rc.3",
+    "lefthook": "2.3.3",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "tsrs": "7.1.0",
     "typescript": "^7.0.0"
   },
   "peerDependencies": {
@@ -82,5 +82,5 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "bun@1.4.5"
+  "packageManager": "bun@1.5.0"
 }
