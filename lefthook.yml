@@ -2,6 +2,7 @@ lefthook: bunx --no-install lefthook
 min_version: 2.2.2
 
 pre-commit:
+  piped: true
   commands:
     whitespace:
       run: git diff --cached --check
@@ -11,8 +12,18 @@ pre-commit:
     lint:
       glob: "*.{js,mjs,cjs,ts,mts,cts}"
       run: bunx --no-install oxlint {staged_files}
+    secrets:
+      run: bun scripts/check-staged-secrets.ts
 
 pre-push:
+  commands:
+    verify-push:
+      use_stdin: true
+      run: sh .lefthook/push.sh
+
+push-checks:
+  # The pre-push wrapper overrides this default with the actual updated paths.
+  files: git ls-files
   commands:
     types:
       glob: "*.{ts,json}"
