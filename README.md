@@ -65,31 +65,31 @@ If you collect diagnostics, record only the operation name, request ID and `resp
 
 ## Regenerate
 
-```bash
-bun run generate
-```
-
-By default, generation uses `https://app.enderdash.com/openapi.json`.
-
-To generate from another spec, such as a local Enderdash app or a file from Enderdash's `packages/openapi-generator` (`bun run generate-openapi` writes `packages/app/public/openapi.json`):
+The repository includes the generated client. Regenerate it only when you intend to update the API.
+In an adjacent Enderdash checkout, run `bun run generate-openapi` from its root and review
+`packages/app/public/openapi.json`. Then run this command from the client checkout.
 
 ```bash
-ENDERDASH_OPENAPI_SPEC=https://app.enderdash.localhost:1355/openapi.json bun run generate
 ENDERDASH_OPENAPI_SPEC=../Enderdash/packages/app/public/openapi.json bun run generate
 ```
+
+You can also pass a local server's OpenAPI URL in `ENDERDASH_OPENAPI_SPEC`.
+If you omit it, the generator fetches `https://app.enderdash.com/openapi.json`.
 
 ## Development
 
 ```bash
-bun install
-bun run generate
+bun install --frozen-lockfile
 bun run check
+bun run test
 bun run build
+bun run pack:check
 ```
 
 ## Publishing
 
-Publishing runs from GitHub releases through `.github/workflows/publish.yml`.
+Publishing a GitHub release or starting the [publish workflow](.github/workflows/publish.yml)
+manually runs the same checks before either registry receives the package.
 
 The workflow publishes to npm and JSR with GitHub OpenID Connect tokens.
 

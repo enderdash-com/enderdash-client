@@ -16,10 +16,11 @@ Use the Bun version and Node.js minimum declared in `package.json`.
 
 ```bash
 bun install --frozen-lockfile
+bunx --no-install lefthook validate
+bunx --no-install lefthook check-install
 ```
 
 Run the commands below from the repository root unless a command names another directory.
-On Windows, use `gradlew.bat` in place of `./gradlew` for Gradle commands.
 
 ## Repository layout
 
@@ -32,6 +33,7 @@ On Windows, use `gradlew.bat` in place of `./gradlew` for Gradle commands.
 
 ```bash
 bun run check
+bun run test
 bun run build
 bun run pack:check
 ```
