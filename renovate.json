@@ -3,7 +3,8 @@
     "config:recommended",
     "group:allNonMajor",
     ":semanticCommits",
-    "helpers:pinGitHubActionDigests"
+    "helpers:pinGitHubActionDigests",
+    "github>AlexProgrammerDE/ai-env//tools/effect/v1/renovate#830c175d870b53203dd91199808af86add2b1f64"
   ],
   "reviewers": ["AlexProgrammerDE"],
   "packageRules": [
