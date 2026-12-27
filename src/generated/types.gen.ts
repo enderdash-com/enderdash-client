@@ -624,7 +624,7 @@ export type ChatGetComposerOptionsResult = {
         severity: string;
         title: string;
     }>;
-    incidents: Array<unknown> | Array<{
+    incidents: Array<{
         id: string;
         serverId: string;
         serverName: string;

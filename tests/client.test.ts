@@ -80,6 +80,34 @@ effectTest("queries send plain query parameters to the hosted HTTP API", () =>
   }),
 );
 
+effectTest("chat composer incidents expose their identifiers and server labels", () =>
+  Effect.gen(function* () {
+    const incidents = [
+      {
+        id: "incident-1",
+        serverId: "server-1",
+        serverName: "Lobby",
+        startedAt: "2026-12-01T10:00:00Z",
+        status: "open",
+      },
+    ];
+    const { fetch } = recordingFetch(() =>
+      Response.json({ activities: [], incidents, members: [], servers: [], organizationId: "org" }),
+    );
+    const enderdash = createEnderdashClient({ fetch });
+    const result = yield* Effect.promise(() =>
+      enderdash.chat.getComposerOptions({ query: { organizationSlug: "test" } }),
+    );
+
+    const first = result.data?.incidents[0];
+    assert.ok(first);
+    const id: string = first.id;
+    const serverName: string | null = first.serverName;
+    assert.equal(id, "incident-1");
+    assert.equal(serverName, "Lobby");
+  }),
+);
+
 effectTest("mutations send the input as a plain JSON body", () =>
   Effect.gen(function* () {
     const { fetch, requests } = recordingFetch(() => Response.json({ success: true }));
