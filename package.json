@@ -54,9 +54,6 @@
     "prepare": "lefthook install && effect-tsgo patch --no-typescript --oxlint --tsrs",
     "pre-commit": "lefthook run pre-commit"
   },
-  "dependencies": {
-    "@hey-api/client-fetch": "^0.13.1"
-  },
   "devDependencies": {
     "@effect/platform-bun": "4.2.2",
     "@effect/tsgo": "0.80.0",
