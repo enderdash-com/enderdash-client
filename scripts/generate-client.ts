@@ -1,5 +1,5 @@
 import type { UserConfig } from "@hey-api/openapi-ts";
-import { Config, Context, Effect, Schema } from "effect";
+import { Config, Context, Effect, FileSystem, Path, Schema } from "effect";
 
 export const DEFAULT_OPENAPI_SPEC = "https://app.enderdash.com/openapi.json";
 export const GENERATED_OUTPUT = "src/generated";
@@ -32,28 +32,7 @@ const openApiSpec = Config.String("ENDERDASH_OPENAPI_SPEC").pipe(
 function clientConfig(input: string): ClientConfig {
   return {
     input,
-    output: {
-      path: GENERATED_OUTPUT,
-      // Hey API leaves trailing spaces on blank lines, and the pre-commit whitespace check
-      // rejects them. Oxfmt ignores the generated code, so strip only the trailing spaces.
-      postProcess: [
-        {
-          command: "find",
-          args: [
-            "{{path}}",
-            "-name",
-            "*.ts",
-            "-exec",
-            "perl",
-            "-pi",
-            "-e",
-            String.raw`s/[ \t]+$//`,
-            "{}",
-            "+",
-          ],
-        },
-      ],
-    },
+    output: { path: GENERATED_OUTPUT },
     plugins: [
       "@hey-api/typescript",
       "@hey-api/client-fetch",
@@ -64,6 +43,20 @@ function clientConfig(input: string): ClientConfig {
     ],
   };
 }
+
+// Hey API leaves spaces on blank lines. Strip them without reformatting the generated client.
+export const trimGeneratedSources = Effect.fn("Client.trimGeneratedSources")(function* (
+  root: string,
+) {
+  const fs = yield* FileSystem.FileSystem;
+  const path = yield* Path.Path;
+  for (const file of yield* fs.glob("**/*.ts", { root })) {
+    const target = path.join(root, file);
+    const source = yield* fs.readFileString(target);
+    const trimmed = source.replaceAll(/[ \t]+$/gmu, "");
+    if (source !== trimmed) yield* fs.writeFileString(target, trimmed);
+  }
+});
 
 export const generateClient = Effect.fn("Client.generate")(function* () {
   const input = yield* openApiSpec;
